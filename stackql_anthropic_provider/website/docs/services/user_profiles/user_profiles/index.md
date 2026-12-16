@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the user_profiles resource in the anthropic user_profiles service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
