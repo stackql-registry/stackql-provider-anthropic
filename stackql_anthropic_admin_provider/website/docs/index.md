@@ -12,8 +12,9 @@ keywords:
   - cloud inventory
 description: Manage your Anthropic (Claude) organization using SQL
 custom_edit_url: null
-image: /img/stackql-cover.png
+image: /img/stackql-anthropic_admin-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
