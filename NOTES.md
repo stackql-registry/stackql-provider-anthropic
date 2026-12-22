@@ -284,8 +284,6 @@ tree unchanged.
 - Upstream: the stackql `SHOW METHODS` INSERT inference for exec-only `create`
   methods (section 4) and the EXEC-prepare panic (CLAUDE.md spike findings) remain
   worth reporting.
-- Confirm the 2026-12-22 taxonomy additions (section 10): `user_profiles.eligibility_lists`
-  and `user_profiles.google_data_controls`.
 - `anthropic_admin` report tests fail on stackql v1 (found 2026-12-22, present on the
   docs branch before the re-pin, with v1.2.1028 and v1.2.1139): `usage_reports`,
   `cost_reports` and the other report reads take `starting_at` as a query parameter and
@@ -313,7 +311,7 @@ Disposition of the 180 additions:
 | Group | Ops | Disposition |
 |---|---|---|
 | GA `/v1/user_profiles` (list, create, get, update, delete, action URLs) and 2 new beta twins (delete, action URLs) | 8 | GA mapped; all 6 beta twins (4 previously mapped) are excluded (`beta_duplicates_of_ga_user_profiles`), the GA paths take over the beta rows' resource/methods/verbs, plus `delete` and `create_action_url` |
-| beta-only user_profiles: eligibility lists (3), Google data controls (2) | 5 | mapped as two new resources in the `user_profiles` service (pending confirmation, CLAUDE.md Taxonomies); flags `platform-efs-attestation-2026-11-05` and `user-profiles-2026-09-04,google-managed-data-controls-2026-09-01` |
+| beta-only user_profiles: eligibility lists (3), Google data controls (2) | 5 | mapped as two new resources in the `user_profiles` service (user-confirmed 2026-12-22, CLAUDE.md Taxonomies); flags `platform-efs-attestation-2026-11-05` and `user-profiles-2026-09-04,google-managed-data-controls-2026-09-01` |
 | `?beta=true&bedrock=true` twins of agents (6), sessions (14), memory stores (14) | 34 | excluded (`bedrock_variants`): the SDK's Bedrock client surface, duplicating ops already mapped |
 | `/v1/compliance/review` cases / items / notices | 5 | excluded (`admin_uncovered`): Admin API key with the compliance review scopes, no service in the taxonomy |
 | Admin API: GA analytics (7), effective spend limits (1), spend-limit increase requests (4), beta analytics (3) | 15 | excluded (`admin_enterprise_key`, family precedent) |
