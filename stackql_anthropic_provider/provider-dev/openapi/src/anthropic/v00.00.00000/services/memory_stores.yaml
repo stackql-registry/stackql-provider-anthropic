@@ -7,14 +7,22 @@ paths:
   /v1/memory_stores/{memory_store_id}/memories?beta=true:
     post:
       operationId: BetaCreateMemory
-      summary: Create a memory
+      summary: Create a Memory
       parameters:
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -22,8 +30,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -60,113 +69,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsMemory"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
     get:
       operationId: BetaListMemories
-      summary: List memories
+      summary: List Memories
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -174,8 +126,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -187,7 +140,10 @@ paths:
           required: false
           schema:
             type: string
-          description: Optional path prefix filter. Must end with `/` (segment-aligned), e.g., `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
+          description: |-
+            Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
+
+            Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.
           x-anthropic-beta-required:
             - agent-memory-2026-07-22
         - name: depth
@@ -196,7 +152,10 @@ paths:
           schema:
             type: integer
             format: int32
-          description: "`0` (or omitted) returns all descendants below `path_prefix` (recursive). `1` returns immediate children only; deeper entries roll up as `memory_prefix` items. `depth=1` behaves like `ls`; omitting `depth` behaves like `find`."
+          description: |-
+            How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
+
+            Pass `1` to list only the direct children. Deeper memories are then grouped into `memory_prefix` items.
           x-anthropic-beta-required:
             - agent-memory-2026-07-22
         - name: limit
@@ -205,7 +164,10 @@ paths:
           schema:
             type: integer
             format: int32
-          description: Maximum number of items to return per page. Must be between 1 and 100. Defaults to 20 when omitted. Capped at 20 when `view=full`. Both `memory` and `memory_prefix` items count toward the limit.
+          description: |-
+            The maximum number of items to return per page, from 1 to 100. Defaults to 20.
+
+            With `view=full`, a page holds at most 20 items. `memory` and `memory_prefix` items both count toward the limit.
           x-anthropic-beta-required:
             - agent-memory-2026-07-22
         - name: page
@@ -213,7 +175,7 @@ paths:
           required: false
           schema:
             type: string
-          description: Opaque pagination cursor (a `page_...` value). Pass the `next_page` value from a previous response to fetch the next page; omit for the first page.
+          description: The `next_page` value from a previous response, to get the next page. Omit it to get the first page.
           x-anthropic-beta-required:
             - agent-memory-2026-07-22
         - name: view
@@ -221,7 +183,10 @@ paths:
           required: false
           schema:
             $ref: "#/components/schemas/BetaManagedAgentsMemoryView"
-          description: Which projection of each `memory` to return. Defaults to `basic` (content omitted). `full` populates `content` on each item and caps `limit` at 20; use this as the bulk-read path for export and sync.
+          description: |-
+            Whether each memory in the response includes `content`. Defaults to `basic`, which sets it to `null`.
+
+            With `full`, a page holds at most 20 items.
           x-anthropic-beta-required:
             - agent-memory-2026-07-22
         - name: anthropic-workspace-id
@@ -243,114 +208,57 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsListMemoriesResult"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores/{memory_store_id}/memories/{memory_id}?beta=true:
     get:
       operationId: BetaGetMemory
-      summary: Retrieve a memory
+      summary: Retrieve a Memory
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -358,8 +266,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -396,108 +305,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsMemory"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
     post:
       operationId: BetaUpdateMemory
-      summary: Update a memory
+      summary: Update a Memory
       parameters:
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -505,8 +362,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -550,113 +408,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsMemory"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
     delete:
       operationId: BetaDeleteMemory
-      summary: Delete a memory
+      summary: Delete a Memory
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -664,8 +465,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -706,114 +508,57 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsDeletedMemory"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores/{memory_store_id}/memory_versions?beta=true:
     get:
       operationId: BetaListMemoryVersions
-      summary: List memory versions
+      summary: List Memory Versions
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -821,8 +566,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -837,7 +583,7 @@ paths:
           description: |-
             Return only versions of the memory with this ID (`mem_...`).
 
-            The filter still works after the memory is deleted. The results then include the version whose `operation` is `deleted`.
+            The filter still works after the memory is deleted. While that memory's versions are retained, the results include the version whose `operation` is `deleted`.
         - name: session_id
           in: query
           required: false
@@ -880,7 +626,10 @@ paths:
           schema:
             type: integer
             format: int32
-          description: The maximum number of versions to return per page. Defaults to 20.
+          description: |-
+            The maximum number of versions to return per page, from 1 to 100. Defaults to 20.
+
+            With `view=full`, a page holds at most 20 versions.
         - name: page
           in: query
           required: false
@@ -911,114 +660,57 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsListMemoryVersionsResult"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}?beta=true:
     get:
       operationId: BetaGetMemoryVersion
-      summary: Retrieve a memory version
+      summary: Retrieve a Memory Version
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1026,8 +718,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -1064,109 +757,57 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsMemoryVersion"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact?beta=true:
     post:
       operationId: BetaRedactMemoryVersion
-      summary: Redact a memory version
+      summary: Redact a Memory Version
       parameters:
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1174,8 +815,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
@@ -1207,102 +849,42 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsMemoryVersion"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse408"
         "409":
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+          $ref: "#/components/responses/BetaManagedAgentsErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores?beta=true:
     post:
       operationId: BetaCreateMemoryStore
-      summary: Create a memory store
+      summary: Create a Memory Store
       requestBody:
         required: true
         content:
@@ -1317,95 +899,35 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsCreateMemoryStoreResponse"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse408"
         "409":
-          description: Aborted - The operation was aborted due to concurrency issue
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
@@ -1415,7 +937,15 @@ paths:
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1423,8 +953,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -1438,19 +969,22 @@ paths:
           example: wrkspc_011CZkZaBF1tNoB5wlCeusgy
     get:
       operationId: BetaListMemoryStores
-      summary: List memory stores
+      summary: List Memory Stores
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1458,8 +992,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: limit
           in: query
           required: false
@@ -1472,7 +1007,7 @@ paths:
           required: false
           schema:
             type: string
-          description: Opaque pagination cursor (a `page_...` value). Pass the `next_page` value from a previous response to fetch the next page; omit for the first page.
+          description: The `next_page` value from a previous response, to get the next page. Omit it to get the first page.
         - name: include_archived
           in: query
           required: false
@@ -1484,13 +1019,13 @@ paths:
           required: false
           schema:
             $ref: "#/components/schemas/BetaTimestamp"
-          description: Return only stores whose `created_at` is at or after this time (inclusive). Sent on the wire as `created_at[gte]`.
+          description: Return only memory stores created at or after this time (inclusive).
         - name: created_at[lte]
           in: query
           required: false
           schema:
             $ref: "#/components/schemas/BetaTimestamp"
-          description: Return only stores whose `created_at` is at or before this time (inclusive). Sent on the wire as `created_at[lte]`.
+          description: Return only memory stores created at or before this time (inclusive).
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -1510,114 +1045,57 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsListMemoryStoresResponse"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse408"
         "409":
-          description: Aborted - The operation was aborted due to concurrency issue
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores/{memory_store_id}?beta=true:
     get:
       operationId: BetaGetMemoryStore
-      summary: Retrieve a memory store
+      summary: Retrieve a Memory Store
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1625,14 +1103,15 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
           schema:
             type: string
-          description: ID of the memory store to retrieve (a `memstore_...` identifier). Required. Enumerate IDs via `GET /v1/memory_stores`.
+          description: The ID of the memory store to retrieve (`memstore_...`).
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -1652,108 +1131,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsGetMemoryStoreResponse"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse408"
         "409":
-          description: Aborted - The operation was aborted due to concurrency issue
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
     post:
       operationId: BetaUpdateMemoryStore
-      summary: Update a memory store
+      summary: Update a Memory Store
       parameters:
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1761,15 +1188,19 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
           schema:
             type: string
             x-stainless-cli-data-alias: id
-          description: ID of the memory store to update (a `memstore_...` identifier). Required. Enumerate IDs via `GET /v1/memory_stores`. Updating an archived store returns 400.
+          description: |-
+            The ID of the memory store to update (`memstore_...`).
+
+            The request fails with HTTP status 400 if the store is archived.
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -1795,113 +1226,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsUpdateMemoryStoreResponse"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse408"
         "409":
-          description: Aborted - The operation was aborted due to concurrency issue
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
     delete:
       operationId: BetaDeleteMemoryStore
-      summary: Delete a memory store
+      summary: Delete a Memory Store
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -1909,14 +1283,18 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
           schema:
             type: string
-          description: ID of the memory store to permanently delete (a `memstore_...` identifier). Required. Deletion cascades to all memories and memory versions in the store and cannot be undone.
+          description: |-
+            The ID of the memory store to delete (`memstore_...`).
+
+            Deleting a store also deletes all its memories and memory versions. It can't be undone.
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -1936,109 +1314,57 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsDeleteMemoryStoreResponse"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse408"
         "409":
-          description: Aborted - The operation was aborted due to concurrency issue
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
   /v1/memory_stores/{memory_store_id}/archive?beta=true:
     post:
       operationId: BetaArchiveMemoryStore
-      summary: Archive a memory store
+      summary: Archive a Memory Store
       parameters:
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: "2023-06-01"
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -2046,14 +1372,18 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
             default: agent-memory-2026-07-22
+          description: "This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header."
         - name: memory_store_id
           in: path
           required: true
           schema:
             type: string
-          description: ID of the memory store to archive (a `memstore_...` identifier). Required. Archiving is one-way and idempotent; archived stores cannot be unarchived. Enumerate IDs via `GET /v1/memory_stores`.
+          description: |-
+            The ID of the memory store to archive (`memstore_...`).
+
+            Archiving can't be undone. Archiving a store that is already archived returns it unchanged.
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -2073,95 +1403,35 @@ paths:
               schema:
                 $ref: "#/components/schemas/BetaManagedAgentsArchiveMemoryStoreResponse"
         "400":
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse400"
         "401":
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse401"
         "403":
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse403"
         "404":
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse404"
         "408":
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse408"
         "409":
-          description: Aborted - The operation was aborted due to concurrency issue
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse409"
         "412":
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse412"
         "413":
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse413"
         "429":
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse429"
         "431":
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse431"
         "499":
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse499"
         "500":
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse500"
         "501":
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse501"
         "503":
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse503"
         "504":
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/BetaErrorResponse"
+          $ref: "#/components/responses/BetaErrorResponse504"
       x-anthropic-beta-required:
         - agent-memory-2026-07-22
         - managed-agents-2026-04-01
@@ -2169,7 +1439,10 @@ components:
   schemas:
     BetaManagedAgentsMemoryView:
       type: string
-      description: "Selects which projection of a `memory` or `memory_version` the server returns. `basic` returns the object with `content` set to `null`; `full` populates `content`. When omitted, the default is endpoint-specific: retrieve operations default to `full`; list, create, and update operations default to `basic`. Listing with `view=full` caps `limit` at 20."
+      description: |-
+        Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+
+        With `full`, list operations return at most 20 items per page.
       enum:
         - basic
         - full
@@ -2177,23 +1450,40 @@ components:
         - Return the object with `content` set to `null`. The `content_size_bytes` and `content_sha256` fields remain populated, so sync clients can diff without fetching content.
         - Return the object with `content` populated. On list endpoints, `view=full` caps `limit` at 20.
     BetaManagedAgentsCreateMemoryParams:
-      description: "Request parameters for [Create a memory](/en/api/beta/memory_stores/memories/create). The path must be unoccupied: if a memory already exists at the path, or the path is an ancestor or descendant of an existing memory's path, the request returns `memory_path_conflict_error` (HTTP 409). Create never overwrites; to modify an existing memory, use [Update a memory](/en/api/beta/memory_stores/memories/update)."
+      description: |-
+        The request body for [Create a Memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/create).
+
+        Creating a memory never replaces another one. The request fails with HTTP status 409 if a memory already uses `path`, or if `path` is an ancestor or descendant of another memory's path. It also fails, with HTTP status 400, if the memory store is archived or has reached its limit of 10,000 memories. To change an existing memory, update it instead.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#create-a-memory) to learn more about creating memories.
       type: object
       required:
         - path
         - content
       properties:
         path:
-          description: Hierarchical path for the new memory, e.g. `/projects/foo/notes.md`. Must start with `/`, contain at least one non-empty segment, and be at most 1,024 bytes. Must not contain empty segments, `.` or `..` segments, control or format characters, or the Unicode line and paragraph separators (U+2028, U+2029), and must be NFC-normalized. Paths are case-sensitive.
+          description: |-
+            The path of the new memory, such as `/projects/foo/notes.md`. Paths are case-sensitive.
+
+            A path starts with `/` and has 1 to 20 segments. A segment can't be empty and can't be `.` or `..`. A path can't contain control characters, format characters, or the line and paragraph separators U+2028 and U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long.
           type: string
           minLength: 2
           maxLength: 1024
+          pattern: "^(/[^/\0]+)+$"
         content:
-          description: UTF-8 text content for the new memory. Maximum 100 kB (102,400 bytes). Required; pass `""` explicitly to create an empty memory.
+          description: |-
+            The UTF-8 text content of the new memory. Pass `""` to create an empty memory.
+
+            The maximum size is 100 kB (102,400 bytes).
           nullable: true
           type: string
     BetaManagedAgentsMemory:
-      description: "A `memory` object: a single text document at a hierarchical path inside a memory store. The `content` field is populated when `view=full` and `null` when `view=basic`; the `content_size_bytes` and `content_sha256` fields are always populated so sync clients can diff without fetching content. Memories are addressed by their `mem_...` ID; the path is the create key and can be changed via update."
+      description: |-
+        A text document at a path inside a memory store.
+
+        `content` is `null` when the response uses `view=basic`. `content_size_bytes` and `content_sha256` are always set, so you can detect changes without fetching the content. To retrieve, update, or delete a memory, pass its ID, which stays the same when its path changes.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#view-and-edit-memories) to learn more about working with memories.
       type: object
       required:
         - type
@@ -2211,7 +1501,10 @@ components:
           enum:
             - memory
         id:
-          description: Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read, update, or delete the memory.
+          description: |-
+            The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.
+
+            To retrieve, update, or delete the memory, pass this ID.
           type: string
         memory_store_id:
           description: ID of the memory store this memory belongs to (a `memstore_...` value).
@@ -2220,47 +1513,45 @@ components:
           description: Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are case-sensitive and unique within a store. Maximum 1,024 bytes.
           type: string
         content:
-          description: The memory's UTF-8 text content. Populated when `view=full`; `null` when `view=basic`. Maximum 100 kB (102,400 bytes).
+          description: |-
+            The memory's UTF-8 text content, or `null` when the response uses `view=basic`.
+
+            The maximum size is 100 kB (102,400 bytes).
           nullable: true
           type: string
         content_size_bytes:
-          description: Size of `content` in bytes (the UTF-8 plaintext length). Always populated, regardless of `view`.
+          description: The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`.
+          x-stainless-terraform-field-type: volatile
           type: integer
           format: int32
         content_sha256:
           description: Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so clients can compute the same hash locally for staleness checks and as the value for a `content_sha256` precondition on update. Always populated, regardless of `view`.
+          x-stainless-terraform-field-type: volatile
           type: string
         memory_version_id:
-          description: ID of the `memory_version` representing this memory's current content (a `memver_...` value). This is the authoritative head pointer; `memory_version` objects do not carry an `is_latest` flag, so compare against this field instead. Enumerate the history via [List memory versions](/en/api/beta/memory_stores/memory_versions/list).
+          description: |-
+            The ID of the memory version that holds the memory's current content (`memver_...`).
+
+            Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions.
+          x-stainless-terraform-field-type: volatile
           type: string
         created_at:
           description: When this memory was created, in RFC 3339 format.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: When this memory was last modified, in RFC 3339 format. Use this as a cheap freshness signal; for who made the change, look up the head version's `created_by` via [List memory versions](/en/api/beta/memory_stores/memory_versions/list).
+          description: |-
+            When the memory was last changed, in RFC 3339.
+
+            To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
-    BetaManagedAgentsErrorResponse:
-      type: object
-      required:
-        - type
-        - error
-      properties:
-        type:
-          type: string
-          enum:
-            - error
-          description: Always "error" for error responses
-        error:
-          $ref: "#/components/schemas/BetaManagedAgentsError"
-        request_id:
-          default: null
-          title: Request Id
-          nullable: true
-          type: string
     BetaManagedAgentsListMemoriesResult:
-      description: Response payload for [List memories](/en/api/beta/memory_stores/memories/list).
+      description: A page of results from [List Memories](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list).
       type: object
       properties:
         data:
@@ -2268,12 +1559,45 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BetaManagedAgentsMemoryListItem"
+          examples:
+            - - type: memory
+                id: mem_011CZkZ9X2dpNyB6YbtxvB6e
+                memory_store_id: memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd
+                path: /preferences/formatting.md
+                content: null
+                content_size_bytes: 28
+                content_sha256: ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024
+                memory_version_id: memver_011CZkZBJq5dWxk9fVLNcPht
+                created_at: "2026-03-15T10:00:00Z"
+                updated_at: "2026-03-15T10:00:00Z"
         next_page:
-          description: Opaque cursor for the next page (a `page_...` value), or `null` if there are no more results. Pass as `page` on the next request.
+          description: The value to pass as `page` to get the next page, or `null` if there are no more results.
+          examples:
+            - page_MjAyNS0wNS0xNFQwMDowMDowMFo=
           nullable: true
           type: string
+      example:
+        data:
+          - type: memory
+            id: mem_011CZkZ9X2dpNyB6YbtxvB6e
+            memory_store_id: memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd
+            path: /preferences/formatting.md
+            content: null
+            content_size_bytes: 28
+            content_sha256: ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024
+            memory_version_id: memver_011CZkZBJq5dWxk9fVLNcPht
+            created_at: "2026-03-15T10:00:00Z"
+            updated_at: "2026-03-15T10:00:00Z"
+        next_page: page_MjAyNS0wNS0xNFQwMDowMDowMFo=
     BetaManagedAgentsUpdateMemoryParams:
-      description: "Request parameters for [Update a memory](/en/api/beta/memory_stores/memories/update). At least one of `content` or `path` must be provided. Renaming onto a path occupied by a different memory returns `memory_path_conflict_error` (HTTP 409). Rename never overwrites; delete or rename the blocking memory first. An update where every supplied field already matches the stored value is a no-op: it returns 200 with the existing memory and writes no new version."
+      description: |-
+        The request body for [Update a Memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/update). Set `content`, `path`, or both.
+
+        Changing `path` renames the memory and never replaces another one. The request fails with HTTP status 409 if another memory uses the new path, or if the new path is an ancestor or descendant of another memory's path. Delete or rename the other memory first. The request also fails if the memory store is archived.
+
+        If every field you set already matches the memory, nothing changes. The response is the current memory, which doesn't get a new version.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#update-a-memory) to learn more about updating memories.
       type: object
       properties:
         content:
@@ -2281,13 +1605,20 @@ components:
           nullable: true
           type: string
         path:
-          description: New path for the memory (a rename). Must start with `/`, contain at least one non-empty segment, and be at most 1,024 bytes. Must not contain empty segments, `.` or `..` segments, control or format characters, or the Unicode line and paragraph separators (U+2028, U+2029), and must be NFC-normalized. Paths are case-sensitive. The memory's `id` is preserved across renames. Omit to leave the path unchanged.
+          description: |-
+            The new path of the memory, which renames it. Omit it to keep the current path.
+
+            The memory keeps its `id`. A path starts with `/` and has 1 to 20 segments. A segment can't be empty and can't be `.` or `..`. A path can't contain control characters, format characters, or the line and paragraph separators U+2028 and U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long. Paths are case-sensitive.
           nullable: true
           type: string
           minLength: 2
           maxLength: 1024
+          pattern: "^(/[^/\0]+)+$"
         precondition:
-          description: Optional optimistic-concurrency precondition. When supplied, the update applies only if the memory's current state matches; on mismatch the request returns `memory_precondition_failed_error` (HTTP 409). When omitted, the update is unconditional.
+          description: |-
+            The condition that the memory must meet for the update to apply. Omit it to update unconditionally.
+
+            If the condition fails, the request fails with HTTP status 409.
           type: object
           discriminator:
             propertyName: type
@@ -2303,8 +1634,14 @@ components:
             content_sha256:
               description: Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the `content_sha256` returned by a prior read or list call. Because the server applies no content normalization, clients can also compute this locally as the SHA-256 of the UTF-8 content bytes.
               type: string
+              pattern: ^[a-f0-9]{64}$
     BetaManagedAgentsDeletedMemory:
-      description: "Tombstone returned by [Delete a memory](/en/api/beta/memory_stores/memories/delete). Deleting a memory does not erase its version history: its versions remain listable via [List memory versions](/en/api/beta/memory_stores/memory_versions/list) while they are retained (each version is kept for at least the version retention period after it was written, unless the store itself is deleted)."
+      description: |-
+        The confirmation that [Delete a Memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete) returns.
+
+        Deleting a memory doesn't delete its versions. [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) returns them while they are retained: each version is kept for at least the version retention period after it was written, unless the store itself is deleted.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about how long versions are kept.
       type: object
       required:
         - type
@@ -2319,7 +1656,10 @@ components:
           type: string
     BetaManagedAgentsMemoryVersionOperation:
       type: string
-      description: The kind of mutation a `memory_version` records. Every non-no-op mutation to a memory appends exactly one version row with one of these values.
+      description: |-
+        The kind of change that a memory version records.
+
+        Every change to a memory adds one version. If you update a memory and nothing changes, the memory doesn't get a new version.
       enum:
         - created
         - modified
@@ -2333,7 +1673,7 @@ components:
       type: string
       format: date-time
     BetaManagedAgentsListMemoryVersionsResult:
-      description: Response payload for [List memory versions](/en/api/beta/memory_stores/memory_versions/list).
+      description: A page of results from [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list).
       type: object
       properties:
         data:
@@ -2341,12 +1681,53 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BetaManagedAgentsMemoryVersion"
+          examples:
+            - - type: memory_version
+                id: memver_011CZkZBJq5dWxk9fVLNcPht
+                memory_store_id: memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd
+                memory_id: mem_011CZkZ9X2dpNyB6YbtxvB6e
+                path: /preferences/formatting.md
+                operation: created
+                content: null
+                content_size_bytes: 28
+                content_sha256: ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024
+                created_by:
+                  type: session_actor
+                  session_id: sesn_011CZkZAtmR3yMPDzynEDxu7
+                created_at: "2026-03-15T10:00:00Z"
+                redacted_at: null
         next_page:
-          description: Opaque cursor for the next page (a `page_...` value), or `null` if there are no more results. Pass as `page` on the next request.
+          description: The value to pass as `page` to get the next page, or `null` if there are no more results.
+          examples:
+            - page_MjAyNS0wNS0xNFQwMDowMDowMFo=
           nullable: true
           type: string
+      example:
+        data:
+          - type: memory_version
+            id: memver_011CZkZBJq5dWxk9fVLNcPht
+            memory_store_id: memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd
+            memory_id: mem_011CZkZ9X2dpNyB6YbtxvB6e
+            path: /preferences/formatting.md
+            operation: created
+            content: null
+            content_size_bytes: 28
+            content_sha256: ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024
+            created_by:
+              type: session_actor
+              session_id: sesn_011CZkZAtmR3yMPDzynEDxu7
+            created_at: "2026-03-15T10:00:00Z"
+            redacted_at: null
+        next_page: page_MjAyNS0wNS0xNFQwMDowMDowMFo=
     BetaManagedAgentsMemoryVersion:
-      description: "A `memory_version` object: one immutable, attributed row in a memory's append-only history. Every non-no-op mutation to a memory produces a new version. Versions belong to the store (not the individual memory) and are not deleted with the memory; each version is retained for at least the version retention period after it was written, unless the store itself is deleted. Retrieving a redacted version returns 200 with `content`, `path`, `content_size_bytes`, and `content_sha256` set to `null`; branch on `redacted_at`, not HTTP status."
+      description: |-
+        One entry in a memory's history, recording a single change and who made it.
+
+        Every change to a memory adds one version. Only redaction can change a version after that. Versions belong to the memory store and stay after the memory is deleted. Each version is retained for at least the version retention period after it was written, unless the store itself is deleted.
+
+        Retrieving a redacted version succeeds, with `content`, `path`, `content_size_bytes`, and `content_sha256` set to `null`. Check `redacted_at` to find out whether a version was redacted.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions.
       type: object
       required:
         - type
@@ -2367,7 +1748,10 @@ components:
           description: ID of the memory store this version belongs to (a `memstore_...` value).
           type: string
         memory_id:
-          description: ID of the memory this version snapshots (a `mem_...` value). Remains valid after the memory is deleted; pass it as `memory_id` to [List memory versions](/en/api/beta/memory_stores/memory_versions/list) to retrieve the memory's retained versions, including the `deleted` row while the lineage is retained.
+          description: |-
+            The ID of the memory that this version belongs to (`mem_...`).
+
+            The ID stays valid after the memory is deleted. Pass it as `memory_id` to [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) to get the memory's retained versions, including its `deleted` version while the lineage is retained.
           type: string
         path:
           description: The memory's path at the time of this write. `null` if and only if `redacted_at` is set.
@@ -2398,7 +1782,12 @@ components:
           nullable: true
           type: string
         created_by:
-          description: "Who performed this write: one of `session_actor`, `api_actor`, `user_actor`, or `service_account_actor`; `null` when no writer is recorded. Captured at write time and preserved through redaction. A `session_actor` is an agent writing through the store's mounted filesystem at `/mnt/memory/`. The API key that created that session is not recorded on agent writes, so attribution names who made the write, not who is ultimately responsible; look up session provenance via the [Sessions API](/en/api/beta/sessions/retrieve)."
+          description: |-
+            Who made this change to the memory, or `null` if the author wasn't recorded.
+
+            Redacting the version doesn't change this field. A `session_actor` here is an agent that wrote through the store's mounted filesystem at `/mnt/memory/`. The version doesn't record the API key that created that session. So the author in `created_by` is who made the change, not who is ultimately responsible for it.
+
+            You can [retrieve the session](https://platform.claude.com/docs/en/api/beta/sessions/retrieve) to learn more about where the change came from.
           type: object
           discriminator:
             propertyName: type
@@ -2439,7 +1828,12 @@ components:
           type: string
           format: date-time
         redacted_at:
-          description: When this version was redacted, in RFC 3339 format, or `null` if it has not been redacted. When set, `content`, `path`, `content_size_bytes`, and `content_sha256` are all `null`. See [Redact a memory version](/en/api/beta/memory_stores/memory_versions/redact).
+          description: |-
+            When the version was redacted, in RFC 3339, or `null` if it hasn't been.
+
+            When set, `content`, `path`, `content_size_bytes`, and `content_sha256` are `null`.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#redact-a-version) to learn more about redaction.
           nullable: true
           type: string
           format: date-time
@@ -2487,16 +1881,26 @@ components:
         - name
       properties:
         name:
-          description: Human-readable name for the store. Required; 1–255 characters; no control characters. The mount-path slug under `/mnt/memory/` is derived from this name (lowercased, non-alphanumeric runs collapsed to a hyphen). Names need not be unique within a workspace.
+          description: |-
+            The name of the memory store, 1 to 255 characters long, without control characters. Names don't have to be unique in a workspace.
+
+            In a session, the store's directory under `/mnt/memory/` is based on this name. The name is lowercased and every run of characters other than ASCII letters and digits becomes one hyphen. The session's memory store resource gives the exact path in `mount_path`.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#how-the-agent-accesses-memory) to learn more about how agents access memory stores.
           type: string
           minLength: 1
           maxLength: 255
         description:
-          description: Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent.
+          description: Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent.
+          x-stainless-terraform-field-type: optional
           type: string
           maxLength: 1024
         metadata:
-          description: Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Not visible to the agent.
+          description: |-
+            Key-value pairs for your own use, such as the end user that the store belongs to. The agent doesn't see them.
+
+            A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters.
+          x-stainless-terraform-field-type: optional
           type: object
     BetaManagedAgentsCreateMemoryStoreResponse:
       description: Response from creating a `memory_store`. Returns the created store.
@@ -2520,78 +1924,46 @@ components:
           enum:
             - memory_store
         id:
-          description: Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
+          description: The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
           type: string
         name:
           description: Human-readable name for the store. 1–255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name.
           type: string
         description:
-          description: Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          description: Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          x-stainless-terraform-field-type: optional
           type: string
         created_at:
-          description: Timestamp when the store was created.
+          description: When the memory store was created, in RFC 3339.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this.
+          description: |-
+            When the memory store was last changed, in RFC 3339.
+
+            Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
         metadata:
-          description: Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable.
+          description: |-
+            Key-value pairs for your own use, such as the end user that the store belongs to.
+
+            A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata.
+          x-stainless-terraform-field-type: optional
           type: object
         archived_at:
-          description: Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions.
+          description: |-
+            When the memory store was archived, in RFC 3339, or `null` if it hasn't been.
+
+            Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving.
+          x-stainless-terraform-field-type: computed
           nullable: true
           type: string
           format: date-time
-    BetaErrorResponse:
-      properties:
-        error:
-          discriminator:
-            mapping:
-              api_error: "#/components/schemas/BetaAPIError"
-              authentication_error: "#/components/schemas/BetaAuthenticationError"
-              billing_error: "#/components/schemas/BetaBillingError"
-              invalid_request_error: "#/components/schemas/BetaInvalidRequestError"
-              not_found_error: "#/components/schemas/BetaNotFoundError"
-              overloaded_error: "#/components/schemas/BetaOverloadedError"
-              permission_error: "#/components/schemas/BetaPermissionError"
-              rate_limit_error: "#/components/schemas/BetaRateLimitError"
-              timeout_error: "#/components/schemas/BetaGatewayTimeoutError"
-            propertyName: type
-          title: Error
-          properties:
-            message:
-              default: Invalid request
-              title: Message
-              type: string
-            type:
-              default: invalid_request_error
-              title: Type
-              type: string
-              enum:
-                - invalid_request_error
-          required:
-            - message
-            - type
-          type: object
-        request_id:
-          default: null
-          title: Request Id
-          nullable: true
-          type: string
-        type:
-          default: error
-          title: Type
-          type: string
-          enum:
-            - error
-      required:
-        - error
-        - request_id
-        - type
-      title: ErrorResponse
-      type: object
     BetaManagedAgentsListMemoryStoresResponse:
       description: A page of `memory_store` results, ordered by `created_at` descending (newest first).
       type: object
@@ -2601,10 +1973,32 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BetaManagedAgentsMemoryStore"
+          examples:
+            - - type: memory_store
+                id: memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd
+                name: User Preferences
+                description: Per-user preferences and project context.
+                created_at: "2026-03-15T10:00:00Z"
+                updated_at: "2026-03-15T10:00:00Z"
+                metadata: {}
+                archived_at: null
         next_page:
-          description: Opaque cursor for the next page (a `page_...` value). Pass as `page` on the next request. `null` when there are no more results.
+          description: The value to pass as `page` to get the next page, or `null` if there are no more results.
+          examples:
+            - page_MjAyNS0wNS0xNFQwMDowMDowMFo=
           nullable: true
           type: string
+      example:
+        data:
+          - type: memory_store
+            id: memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd
+            name: User Preferences
+            description: Per-user preferences and project context.
+            created_at: "2026-03-15T10:00:00Z"
+            updated_at: "2026-03-15T10:00:00Z"
+            metadata: {}
+            archived_at: null
+        next_page: page_MjAyNS0wNS0xNFQwMDowMDowMFo=
     BetaManagedAgentsGetMemoryStoreResponse:
       description: Response from retrieving a `memory_store`. Returns the store, including archived stores.
       type: object
@@ -2627,27 +2021,43 @@ components:
           enum:
             - memory_store
         id:
-          description: Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
+          description: The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
           type: string
         name:
           description: Human-readable name for the store. 1–255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name.
           type: string
         description:
-          description: Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          description: Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          x-stainless-terraform-field-type: optional
           type: string
         created_at:
-          description: Timestamp when the store was created.
+          description: When the memory store was created, in RFC 3339.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this.
+          description: |-
+            When the memory store was last changed, in RFC 3339.
+
+            Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
         metadata:
-          description: Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable.
+          description: |-
+            Key-value pairs for your own use, such as the end user that the store belongs to.
+
+            A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata.
+          x-stainless-terraform-field-type: optional
           type: object
         archived_at:
-          description: Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions.
+          description: |-
+            When the memory store was archived, in RFC 3339, or `null` if it hasn't been.
+
+            Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving.
+          x-stainless-terraform-field-type: computed
           nullable: true
           type: string
           format: date-time
@@ -2655,18 +2065,26 @@ components:
       type: object
       properties:
         name:
-          description: New human-readable name for the store. 1–255 characters; no control characters. Renaming changes the slug used for the store's `mount_path` in sessions created after the update.
+          description: |-
+            The new name of the memory store, 1 to 255 characters long, without control characters.
+
+            Sessions created after the change use the new name for the store's directory under `/mnt/memory/`.
           nullable: true
           type: string
           minLength: 1
           maxLength: 255
         description:
-          description: New description for the store, up to 1024 characters. Pass an empty string to clear it.
+          description: New description for the store, up to 1,024 characters. Pass an empty string to clear it.
+          x-stainless-terraform-field-type: optional
           nullable: true
           type: string
           maxLength: 1024
         metadata:
-          description: Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve. The stored bag is limited to 16 keys (up to 64 chars each) with values up to 512 chars.
+          description: |-
+            Changes to apply to the memory store's metadata. Keys you leave out keep their values.
+
+            Set a key to a string to add or replace it, or to `null` to remove it. After the change, the metadata can hold at most 16 key-value pairs. Keys are 1 to 64 characters long and values at most 512 characters.
+          x-stainless-terraform-field-type: optional
           nullable: true
           type: object
     BetaManagedAgentsUpdateMemoryStoreResponse:
@@ -2691,27 +2109,43 @@ components:
           enum:
             - memory_store
         id:
-          description: Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
+          description: The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
           type: string
         name:
           description: Human-readable name for the store. 1–255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name.
           type: string
         description:
-          description: Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          description: Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          x-stainless-terraform-field-type: optional
           type: string
         created_at:
-          description: Timestamp when the store was created.
+          description: When the memory store was created, in RFC 3339.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this.
+          description: |-
+            When the memory store was last changed, in RFC 3339.
+
+            Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
         metadata:
-          description: Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable.
+          description: |-
+            Key-value pairs for your own use, such as the end user that the store belongs to.
+
+            A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata.
+          x-stainless-terraform-field-type: optional
           type: object
         archived_at:
-          description: Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions.
+          description: |-
+            When the memory store was archived, in RFC 3339, or `null` if it hasn't been.
+
+            Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving.
+          x-stainless-terraform-field-type: computed
           nullable: true
           type: string
           format: date-time
@@ -2728,6 +2162,9 @@ components:
       properties:
         type:
           type: string
+          x-stainless-naming:
+            go:
+              type_name: MemoryStoreDeletedResponseType
           enum:
             - memory_store_deleted
         id:
@@ -2755,79 +2192,66 @@ components:
           enum:
             - memory_store
         id:
-          description: Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
+          description: The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
           type: string
         name:
           description: Human-readable name for the store. 1–255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name.
           type: string
         description:
-          description: Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          description: Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          x-stainless-terraform-field-type: optional
           type: string
         created_at:
-          description: Timestamp when the store was created.
+          description: When the memory store was created, in RFC 3339.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this.
+          description: |-
+            When the memory store was last changed, in RFC 3339.
+
+            Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
         metadata:
-          description: Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable.
+          description: |-
+            Key-value pairs for your own use, such as the end user that the store belongs to.
+
+            A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata.
+          x-stainless-terraform-field-type: optional
           type: object
         archived_at:
-          description: Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions.
+          description: |-
+            When the memory store was archived, in RFC 3339, or `null` if it hasn't been.
+
+            Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving.
+          x-stainless-terraform-field-type: computed
           nullable: true
           type: string
           format: date-time
-    BetaManagedAgentsError:
-      discriminator:
-        propertyName: type
-        mapping:
-          invalid_request_error: "#/components/schemas/BetaInvalidRequestError"
-          authentication_error: "#/components/schemas/BetaAuthenticationError"
-          billing_error: "#/components/schemas/BetaBillingError"
-          permission_error: "#/components/schemas/BetaPermissionError"
-          not_found_error: "#/components/schemas/BetaNotFoundError"
-          rate_limit_error: "#/components/schemas/BetaRateLimitError"
-          timeout_error: "#/components/schemas/BetaGatewayTimeoutError"
-          api_error: "#/components/schemas/BetaAPIError"
-          overloaded_error: "#/components/schemas/BetaOverloadedError"
-          memory_precondition_failed_error: "#/components/schemas/BetaManagedAgentsMemoryPreconditionFailedError"
-          memory_path_conflict_error: "#/components/schemas/BetaManagedAgentsMemoryPathConflictError"
-          conflict_error: "#/components/schemas/BetaManagedAgentsConflictError"
-      properties:
-        message:
-          default: Invalid request
-          title: Message
-          type: string
-        type:
-          default: invalid_request_error
-          title: Type
-          type: string
-          enum:
-            - invalid_request_error
-        conflicting_path:
-          description: "The path that blocked the write: the requested path, or the path of a memory that is an ancestor or descendant of it."
-          type: string
-        conflicting_memory_id:
-          description: |-
-            The ID of the memory that blocked the write (`mem_...`), or an empty string if that memory can't be identified.
-
-            Retry the request when it is empty.
-          type: string
-      required:
-        - message
-        - type
-      title: InvalidRequestError
+    BetaManagedAgentsErrorResponse:
       type: object
-      description: |-
-        The error returned with HTTP status 409 when a request's precondition doesn't hold for the memory's current state, such as `precondition` on an update or `expected_content_sha256` on a delete.
-
-        The error doesn't include the memory's current state. Retrieve the memory to see its current content and `content_sha256` before you retry.
-
-        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#safe-content-edits-optimistic-concurrency) to learn more about safe content edits with content hash preconditions.
+      required:
+        - type
+        - error
+      properties:
+        type:
+          type: string
+          description: Always "error" for error responses
+          enum:
+            - error
+        error:
+          $ref: "#/components/schemas/BetaManagedAgentsError"
+        request_id:
+          default: null
+          title: Request Id
+          nullable: true
+          type: string
     BetaManagedAgentsMemoryListItem:
-      description: "One item in a [List memories](/en/api/beta/memory_stores/memories/list) response: either a `memory` object or, when `depth` is set, a `memory_prefix` rollup marker."
+      description: "One item in a [List Memories](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list) response: a `memory`, or a `memory_prefix` marker when `depth` is `1`."
       type: object
       discriminator:
         propertyName: type
@@ -2850,7 +2274,10 @@ components:
           enum:
             - memory
         id:
-          description: Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read, update, or delete the memory.
+          description: |-
+            The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.
+
+            To retrieve, update, or delete the memory, pass this ID.
           type: string
         memory_store_id:
           description: ID of the memory store this memory belongs to (a `memstore_...` value).
@@ -2859,25 +2286,41 @@ components:
           description: Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are case-sensitive and unique within a store. Maximum 1,024 bytes.
           type: string
         content:
-          description: The memory's UTF-8 text content. Populated when `view=full`; `null` when `view=basic`. Maximum 100 kB (102,400 bytes).
+          description: |-
+            The memory's UTF-8 text content, or `null` when the response uses `view=basic`.
+
+            The maximum size is 100 kB (102,400 bytes).
           nullable: true
           type: string
         content_size_bytes:
-          description: Size of `content` in bytes (the UTF-8 plaintext length). Always populated, regardless of `view`.
+          description: The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`.
+          x-stainless-terraform-field-type: volatile
           type: integer
           format: int32
         content_sha256:
           description: Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so clients can compute the same hash locally for staleness checks and as the value for a `content_sha256` precondition on update. Always populated, regardless of `view`.
+          x-stainless-terraform-field-type: volatile
           type: string
         memory_version_id:
-          description: ID of the `memory_version` representing this memory's current content (a `memver_...` value). This is the authoritative head pointer; `memory_version` objects do not carry an `is_latest` flag, so compare against this field instead. Enumerate the history via [List memory versions](/en/api/beta/memory_stores/memory_versions/list).
+          description: |-
+            The ID of the memory version that holds the memory's current content (`memver_...`).
+
+            Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions.
+          x-stainless-terraform-field-type: volatile
           type: string
         created_at:
           description: When this memory was created, in RFC 3339 format.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: When this memory was last modified, in RFC 3339 format. Use this as a cheap freshness signal; for who made the change, look up the head version's `created_by` via [List memory versions](/en/api/beta/memory_stores/memory_versions/list).
+          description: |-
+            When the memory was last changed, in RFC 3339.
+
+            To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
     BetaManagedAgentsPrecondition:
@@ -2897,6 +2340,7 @@ components:
         content_sha256:
           description: Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the `content_sha256` returned by a prior read or list call. Because the server applies no content normalization, clients can also compute this locally as the SHA-256 of the UTF-8 content bytes.
           type: string
+          pattern: ^[a-f0-9]{64}$
     BetaManagedAgentsActor:
       description: Identifies who performed an operation. Recorded when the operation happens and not updated afterwards, so the ID may refer to a user, service account, API key, or session that has since been deleted.
       type: object
@@ -2952,182 +2396,112 @@ components:
           enum:
             - memory_store
         id:
-          description: Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `{memory_store_id}` path parameter of subsequent calls.
+          description: The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
           type: string
         name:
           description: Human-readable name for the store. 1–255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name.
           type: string
         description:
-          description: Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          description: Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset.
+          x-stainless-terraform-field-type: optional
           type: string
         created_at:
-          description: Timestamp when the store was created.
+          description: When the memory store was created, in RFC 3339.
+          x-stainless-terraform-field-type: computed
           type: string
           format: date-time
         updated_at:
-          description: Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this.
+          description: |-
+            When the memory store was last changed, in RFC 3339.
+
+            Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't.
+          x-stainless-terraform-field-type: volatile
           type: string
           format: date-time
         metadata:
-          description: Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable.
+          description: |-
+            Key-value pairs for your own use, such as the end user that the store belongs to.
+
+            A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata.
+          x-stainless-terraform-field-type: optional
           type: object
         archived_at:
-          description: Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions.
+          description: |-
+            When the memory store was archived, in RFC 3339, or `null` if it hasn't been.
+
+            Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.
+
+            See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving.
+          x-stainless-terraform-field-type: computed
           nullable: true
           type: string
           format: date-time
-    BetaInvalidRequestError:
+    BetaErrorResponse:
       properties:
-        message:
-          default: Invalid request
-          title: Message
+        error:
+          discriminator:
+            mapping:
+              api_error: "#/components/schemas/BetaAPIError"
+              authentication_error: "#/components/schemas/BetaAuthenticationError"
+              billing_error: "#/components/schemas/BetaBillingError"
+              invalid_request_error: "#/components/schemas/BetaInvalidRequestError"
+              not_found_error: "#/components/schemas/BetaNotFoundError"
+              overloaded_error: "#/components/schemas/BetaOverloadedError"
+              permission_error: "#/components/schemas/BetaPermissionError"
+              rate_limit_error: "#/components/schemas/BetaRateLimitError"
+              timeout_error: "#/components/schemas/BetaGatewayTimeoutError"
+            propertyName: type
+          title: Error
+          x-stainless-error-statuses:
+            api_error: 500
+            authentication_error: 401
+            billing_error: 402
+            conflict_error: 409
+            invalid_request_error: 400
+            not_found_error: 404
+            overloaded_error: 529
+            permission_error: 403
+            rate_limit_error: 429
+            request_too_large: 413
+            timeout_error: 504
+          x-stainless-naming:
+            csharp:
+              model_name: BetaError
+            java:
+              model_name: BetaError
+          properties:
+            message:
+              default: Invalid request
+              description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+              title: Message
+              type: string
+            type:
+              default: invalid_request_error
+              description: The broad category of the error.
+              title: Type
+              type: string
+              enum:
+                - invalid_request_error
+          required:
+            - message
+            - type
+          type: object
+        request_id:
+          default: null
+          title: Request Id
+          nullable: true
           type: string
         type:
-          default: invalid_request_error
+          default: error
           title: Type
           type: string
           enum:
-            - invalid_request_error
+            - error
       required:
-        - message
+        - error
+        - request_id
         - type
-      title: InvalidRequestError
-      type: object
-    BetaAuthenticationError:
-      properties:
-        message:
-          default: Authentication error
-          title: Message
-          type: string
-        type:
-          default: authentication_error
-          title: Type
-          type: string
-          enum:
-            - authentication_error
-      required:
-        - message
-        - type
-      title: AuthenticationError
-      type: object
-    BetaBillingError:
-      properties:
-        message:
-          default: Billing error
-          title: Message
-          type: string
-        type:
-          default: billing_error
-          title: Type
-          type: string
-          enum:
-            - billing_error
-      required:
-        - message
-        - type
-      title: BillingError
-      type: object
-    BetaPermissionError:
-      properties:
-        message:
-          default: Permission denied
-          title: Message
-          type: string
-        type:
-          default: permission_error
-          title: Type
-          type: string
-          enum:
-            - permission_error
-      required:
-        - message
-        - type
-      title: PermissionError
-      type: object
-    BetaNotFoundError:
-      properties:
-        message:
-          default: Not found
-          title: Message
-          type: string
-        type:
-          default: not_found_error
-          title: Type
-          type: string
-          enum:
-            - not_found_error
-      required:
-        - message
-        - type
-      title: NotFoundError
-      type: object
-    BetaRateLimitError:
-      properties:
-        message:
-          default: Rate limited
-          title: Message
-          type: string
-        type:
-          default: rate_limit_error
-          title: Type
-          type: string
-          enum:
-            - rate_limit_error
-      required:
-        - message
-        - type
-      title: RateLimitError
-      type: object
-    BetaGatewayTimeoutError:
-      properties:
-        message:
-          default: Request timeout
-          title: Message
-          type: string
-        type:
-          default: timeout_error
-          title: Type
-          type: string
-          enum:
-            - timeout_error
-      required:
-        - message
-        - type
-      title: GatewayTimeoutError
-      type: object
-    BetaAPIError:
-      properties:
-        message:
-          default: Internal server error
-          title: Message
-          type: string
-        type:
-          default: api_error
-          title: Type
-          type: string
-          enum:
-            - api_error
-      required:
-        - message
-        - type
-      title: APIError
-      type: object
-    BetaOverloadedError:
-      properties:
-        message:
-          default: Overloaded
-          title: Message
-          type: string
-        type:
-          default: overloaded_error
-          title: Type
-          type: string
-          enum:
-            - overloaded_error
-      required:
-        - message
-        - type
-      title: OverloadedError
+      title: ErrorResponse
       type: object
     BetaManagedAgentsDeletedMemoryStore:
       description: Confirmation that a `memory_store` was deleted.
@@ -3138,45 +2512,48 @@ components:
       properties:
         type:
           type: string
+          x-stainless-naming:
+            go:
+              type_name: MemoryStoreDeletedResponseType
           enum:
             - memory_store_deleted
         id:
           description: ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no longer retrievable.
           type: string
-    BetaManagedAgentsMemoryPreconditionFailedError:
-      description: |-
-        The error returned with HTTP status 409 when a request's precondition doesn't hold for the memory's current state, such as `precondition` on an update or `expected_content_sha256` on a delete.
-
-        The error doesn't include the memory's current state. Retrieve the memory to see its current content and `content_sha256` before you retry.
-
-        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#safe-content-edits-optimistic-concurrency) to learn more about safe content edits with content hash preconditions.
-      type: object
-      required:
-        - type
+    BetaManagedAgentsError:
+      x-stainless-naming:
+        csharp:
+          model_name: BetaManagedAgentsError
+        java:
+          model_name: BetaManagedAgentsError
+      discriminator:
+        propertyName: type
+        mapping:
+          invalid_request_error: "#/components/schemas/BetaInvalidRequestError"
+          authentication_error: "#/components/schemas/BetaAuthenticationError"
+          billing_error: "#/components/schemas/BetaBillingError"
+          permission_error: "#/components/schemas/BetaPermissionError"
+          not_found_error: "#/components/schemas/BetaNotFoundError"
+          rate_limit_error: "#/components/schemas/BetaRateLimitError"
+          timeout_error: "#/components/schemas/BetaGatewayTimeoutError"
+          api_error: "#/components/schemas/BetaAPIError"
+          overloaded_error: "#/components/schemas/BetaOverloadedError"
+          memory_precondition_failed_error: "#/components/schemas/BetaManagedAgentsMemoryPreconditionFailedError"
+          memory_path_conflict_error: "#/components/schemas/BetaManagedAgentsMemoryPathConflictError"
+          conflict_error: "#/components/schemas/BetaManagedAgentsConflictError"
       properties:
+        message:
+          default: Invalid request
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
         type:
+          default: invalid_request_error
+          description: The broad category of the error.
+          title: Type
           type: string
           enum:
-            - memory_precondition_failed_error
-        message:
-          description: A human-readable explanation of why the precondition failed.
-          type: string
-    BetaManagedAgentsMemoryPathConflictError:
-      description: |-
-        The error returned with HTTP status 409 when a create or rename targets a path that another memory uses, or a path that overlaps another memory's path.
-
-        Two paths overlap when one is an ancestor of the other, such as `/notes` and `/notes/todo.md`. To free the path, rename or delete the memory that `conflicting_memory_id` references, then retry. To change that memory instead of creating a new one, update it.
-      type: object
-      required:
-        - type
-      properties:
-        type:
-          type: string
-          enum:
-            - memory_path_conflict_error
-        message:
-          description: A human-readable explanation of the conflict. To handle the error in code, use `conflicting_path` and `conflicting_memory_id` instead.
-          type: string
+            - invalid_request_error
         conflicting_path:
           description: "The path that blocked the write: the requested path, or the path of a memory that is an ancestor or descendant of it."
           type: string
@@ -3186,19 +2563,22 @@ components:
 
             Retry the request when it is empty.
           type: string
-    BetaManagedAgentsConflictError:
-      type: object
       required:
+        - message
         - type
-      properties:
-        type:
-          type: string
-          enum:
-            - conflict_error
-        message:
-          type: string
+      title: InvalidRequestError
+      type: object
+      description: |-
+        The error returned with HTTP status 409 when a request's precondition doesn't hold for the memory's current state, such as `precondition` on an update or `expected_content_sha256` on a delete.
+
+        The error doesn't include the memory's current state. Retrieve the memory to see its current content and `content_sha256` before you retry.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#safe-content-edits-optimistic-concurrency) to learn more about safe content edits with content hash preconditions.
     BetaManagedAgentsMemoryPrefix:
-      description: A rolled-up directory marker returned by [List memories](/en/api/beta/memory_stores/memories/list) when `depth` is set. Indicates that one or more memories exist deeper than the requested depth under this prefix. This is a list-time rollup, not a stored resource; it has no ID and no lifecycle. Each prefix counts toward the page `limit` and interleaves with `memory` items in path order.
+      description: |-
+        A directory marker that [List Memories](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list) returns instead of the memories below the requested `depth`.
+
+        It stands for one or more memories whose paths start with `path`. It isn't a stored object and doesn't have an ID. Each marker counts toward the page `limit`.
       type: object
       required:
         - type
@@ -3212,7 +2592,10 @@ components:
           description: The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a subsequent list call to drill into the directory.
           type: string
     BetaManagedAgentsContentSha256Precondition:
-      description: "Optimistic-concurrency precondition: the update applies only if the memory's stored `content_sha256` equals the supplied value. On mismatch, the request returns `memory_precondition_failed_error` (HTTP 409); re-read the memory and retry against the fresh state. If the precondition fails but the stored state already exactly matches the requested `content` and `path`, the server returns 200 instead of 409."
+      description: |-
+        A precondition that applies an update only if the memory's current content has the hash in `content_sha256`.
+
+        If the hashes differ, the request fails with HTTP status 409. Retrieve the memory and retry. If the memory already has exactly the requested `content` and `path`, the request succeeds even though the hashes differ.
       type: object
       required:
         - type
@@ -3224,6 +2607,7 @@ components:
         content_sha256:
           description: Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the `content_sha256` returned by a prior read or list call. Because the server applies no content normalization, clients can also compute this locally as the SHA-256 of the UTF-8 content bytes.
           type: string
+          pattern: ^[a-f0-9]{64}$
     BetaManagedAgentsSessionActor:
       description: An agent acting during a session, for example through the session's mounted filesystem. It names the session itself, not the user or API key that started the session.
       type: object
@@ -3284,6 +2668,291 @@ components:
           description: ID of the service account (a `svac_...` value).
           type: string
           minLength: 1
+    BetaInvalidRequestError:
+      properties:
+        message:
+          default: Invalid request
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: invalid_request_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - invalid_request_error
+      required:
+        - message
+        - type
+      title: InvalidRequestError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaInvalidRequestError
+        java:
+          model_name: BetaInvalidRequestError
+    BetaAuthenticationError:
+      properties:
+        message:
+          default: Authentication error
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: authentication_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - authentication_error
+      required:
+        - message
+        - type
+      title: AuthenticationError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaAuthenticationError
+        java:
+          model_name: BetaAuthenticationError
+    BetaBillingError:
+      properties:
+        message:
+          default: Billing error
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: billing_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - billing_error
+      required:
+        - message
+        - type
+      title: BillingError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaBillingError
+        java:
+          model_name: BetaBillingError
+    BetaPermissionError:
+      properties:
+        message:
+          default: Permission denied
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: permission_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - permission_error
+      required:
+        - message
+        - type
+      title: PermissionError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaPermissionError
+        java:
+          model_name: BetaPermissionError
+    BetaNotFoundError:
+      properties:
+        message:
+          default: Not found
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: not_found_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - not_found_error
+      required:
+        - message
+        - type
+      title: NotFoundError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaNotFoundError
+        java:
+          model_name: BetaNotFoundError
+    BetaRateLimitError:
+      properties:
+        message:
+          default: Rate limited
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: rate_limit_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - rate_limit_error
+      required:
+        - message
+        - type
+      title: RateLimitError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaRateLimitError
+        java:
+          model_name: BetaRateLimitError
+    BetaGatewayTimeoutError:
+      properties:
+        message:
+          default: Request timeout
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: timeout_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - timeout_error
+      required:
+        - message
+        - type
+      title: GatewayTimeoutError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaGatewayTimeoutError
+        java:
+          model_name: BetaGatewayTimeoutError
+    BetaAPIError:
+      properties:
+        message:
+          default: Internal server error
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: api_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - api_error
+      required:
+        - message
+        - type
+      title: APIError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaAPIError
+        java:
+          model_name: BetaAPIError
+    BetaOverloadedError:
+      properties:
+        message:
+          default: Overloaded
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: overloaded_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - overloaded_error
+      required:
+        - message
+        - type
+      title: OverloadedError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaOverloadedError
+        java:
+          model_name: BetaOverloadedError
+    BetaManagedAgentsMemoryPreconditionFailedError:
+      description: |-
+        The error returned with HTTP status 409 when a request's precondition doesn't hold for the memory's current state, such as `precondition` on an update or `expected_content_sha256` on a delete.
+
+        The error doesn't include the memory's current state. Retrieve the memory to see its current content and `content_sha256` before you retry.
+
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#safe-content-edits-optimistic-concurrency) to learn more about safe content edits with content hash preconditions.
+      x-stainless-naming:
+        csharp:
+          model_name: BetaManagedAgentsMemoryPreconditionFailedError
+        java:
+          model_name: BetaManagedAgentsMemoryPreconditionFailedError
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - memory_precondition_failed_error
+        message:
+          type: string
+    BetaManagedAgentsMemoryPathConflictError:
+      description: |-
+        The error returned with HTTP status 409 when you create or rename a memory and the path you give is already used by another memory or overlaps another memory's path.
+
+        Two paths overlap when one is an ancestor of the other, such as `/notes` and `/notes/todo.md`. To free the path, rename or delete the memory that `conflicting_memory_id` references, then retry. To change that memory instead of creating a new one, update it.
+
+        To handle the error in code, use `conflicting_path` and `conflicting_memory_id` instead of `message`.
+      x-stainless-naming:
+        csharp:
+          model_name: BetaManagedAgentsMemoryPathConflictError
+        java:
+          model_name: BetaManagedAgentsMemoryPathConflictError
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - memory_path_conflict_error
+        message:
+          type: string
+        conflicting_path:
+          description: "The path that blocked the write: the requested path, or the path of a memory that is an ancestor or descendant of it."
+          type: string
+        conflicting_memory_id:
+          description: |-
+            The ID of the memory that blocked the write (`mem_...`), or an empty string if that memory can't be identified.
+
+            Retry the request when it is empty.
+          type: string
+    BetaManagedAgentsConflictError:
+      x-stainless-naming:
+        csharp:
+          model_name: BetaManagedAgentsConflictError
+        java:
+          model_name: BetaManagedAgentsConflictError
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - conflict_error
+        message:
+          type: string
     StackqlExecResult:
       type: object
       description: Synthetic dispatch-result envelope for EXEC-only methods (see post-pass step 3).
@@ -3295,6 +2964,187 @@ components:
           type: array
           items:
             type: string
+  responses:
+    BetaManagedAgentsErrorResponse400:
+      description: Invalid argument - The client specified an invalid argument
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse401:
+      description: Unauthenticated - The request does not have valid authentication credentials
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse403:
+      description: Permission denied - The caller does not have permission to execute the specified operation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse404:
+      description: Not found - Some requested entity was not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse408:
+      description: Deadline exceeded - The deadline expired before the operation could complete
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse409:
+      description: Custom error status
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse412:
+      description: Failed precondition - Operation was rejected because the system is not in required state
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse413:
+      description: Out of range - Operation was attempted past the valid range
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse429:
+      description: Resource exhausted - Some resource has been exhausted (rate limiting)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse431:
+      description: Request header fields too large - Request metadata was too large
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse499:
+      description: Cancelled - The operation was cancelled by the client
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse500:
+      description: Internal - Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse501:
+      description: Unimplemented - The operation is not implemented or supported
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse503:
+      description: Unavailable - The service is currently unavailable
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaManagedAgentsErrorResponse504:
+      description: Deadline exceeded - Upstream service did not respond in time
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaManagedAgentsErrorResponse"
+    BetaErrorResponse400:
+      description: Invalid argument - The client specified an invalid argument
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse401:
+      description: Unauthenticated - The request does not have valid authentication credentials
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse403:
+      description: Permission denied - The caller does not have permission to execute the specified operation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse404:
+      description: Not found - Some requested entity was not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse408:
+      description: Deadline exceeded - The deadline expired before the operation could complete
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse409:
+      description: Aborted - The operation was aborted due to concurrency issue
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse412:
+      description: Failed precondition - Operation was rejected because the system is not in required state
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse413:
+      description: Out of range - Operation was attempted past the valid range
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse429:
+      description: Resource exhausted - Some resource has been exhausted (rate limiting)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse431:
+      description: Request header fields too large - Request metadata was too large
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse499:
+      description: Cancelled - The operation was cancelled by the client
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse500:
+      description: Internal - Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse501:
+      description: Unimplemented - The operation is not implemented or supported
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse503:
+      description: Unavailable - The service is currently unavailable
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
+    BetaErrorResponse504:
+      description: Deadline exceeded - Upstream service did not respond in time
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/BetaErrorResponse"
   x-stackQL-resources:
     memories:
       id: anthropic.memory_stores.memories

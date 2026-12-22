@@ -1,0 +1,3 @@
+SELECT user_profile_id, bucket_label_value
+FROM anthropic.user_profiles.google_data_controls
+WHERE user_profile_id = 'uprof_01';

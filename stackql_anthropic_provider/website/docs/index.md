@@ -11,8 +11,9 @@ keywords:
   - cloud inventory
 description: Query and interact with Anthropic (Claude) resources using SQL
 custom_edit_url: null
-image: /img/stackql-cover.png
+image: /img/stackql-anthropic-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
@@ -29,7 +30,7 @@ For organization administration (users, invites, workspaces, API keys, usage/cos
 :::info[Provider Summary]
 
 total services: __12__  
-total resources: __39__  
+total resources: __41__  
 source project: __[stackql-provider-anthropic](https://github.com/stackql-registry/stackql-provider-anthropic)__  
 
 :::

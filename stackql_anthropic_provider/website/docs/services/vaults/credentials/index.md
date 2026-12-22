@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the credentials resource in the anthropic vaults service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -48,7 +48,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for the credential."
+    "description": "The unique ID of the credential (`vcrd_...`)."
   },
   {
     "name": "vault_id",
@@ -83,7 +83,7 @@ Successful response (OK)
       {
         "name": "expires_at",
         "type": "string (date-time)",
-        "description": "A timestamp in RFC 3339 format"
+        "description": "When the credential's access token expires, in RFC 3339. Absent if the expiry isn't known."
       },
       {
         "name": "refresh",
@@ -98,7 +98,7 @@ Successful response (OK)
           {
             "name": "client_id",
             "type": "string",
-            "description": "OAuth client ID."
+            "description": "The OAuth client ID used when refreshing the access token."
           },
           {
             "name": "resource",
@@ -142,7 +142,7 @@ Successful response (OK)
           {
             "name": "allowed_hosts",
             "type": "array",
-            "description": "Hostnames on which the secret will be substituted. An entry matches the request host exactly; a `*.`-prefixed entry matches any subdomain of the named domain but not the domain itself."
+            "description": "The destination hosts of the outbound requests that the credential's secret is substituted into.<br /><br />An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself."
           }
         ]
       },
@@ -195,7 +195,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for the credential."
+    "description": "The unique ID of the credential (`vcrd_...`)."
   },
   {
     "name": "vault_id",
@@ -230,7 +230,7 @@ Successful response (OK)
       {
         "name": "expires_at",
         "type": "string (date-time)",
-        "description": "A timestamp in RFC 3339 format"
+        "description": "When the credential's access token expires, in RFC 3339. Absent if the expiry isn't known."
       },
       {
         "name": "refresh",
@@ -245,7 +245,7 @@ Successful response (OK)
           {
             "name": "client_id",
             "type": "string",
-            "description": "OAuth client ID."
+            "description": "The OAuth client ID used when refreshing the access token."
           },
           {
             "name": "resource",
@@ -289,7 +289,7 @@ Successful response (OK)
           {
             "name": "allowed_hosts",
             "type": "array",
-            "description": "Hostnames on which the secret will be substituted. An entry matches the request host exactly; a `*.`-prefixed entry matches any subdomain of the named domain but not the domain itself."
+            "description": "The destination hosts of the outbound requests that the credential's secret is substituted into.<br /><br />An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself."
           }
         ]
       },
@@ -419,7 +419,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-credential_id">
     <td><CopyableCode code="credential_id" /></td>
     <td><code>string</code></td>
-    <td>Unique identifier of the credential to validate. (example: vcrd_011CZkZEMt8gZan2iYOQfSkw)</td>
+    <td>Unique identifier of the credential to validate. (example: vcrd_011CZkZEMt8gZan2iYPQfSkw)</td>
 </tr>
 <tr id="parameter-vault_id">
     <td><CopyableCode code="vault_id" /></td>
@@ -434,7 +434,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-include_archived">
     <td><CopyableCode code="include_archived" /></td>
     <td><code>boolean</code></td>
-    <td>Whether to include archived credentials in the results.</td>
+    <td>Whether to include archived credentials in the results. Defaults to `false`.</td>
 </tr>
 </tbody>
 </table>

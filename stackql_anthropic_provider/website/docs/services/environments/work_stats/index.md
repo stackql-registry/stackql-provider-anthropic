@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the work_stats resource in the anthropic environments service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -45,7 +45,7 @@ The following fields are returned by `SELECT` queries:
   {
     "name": "depth",
     "type": "integer",
-    "description": "Number of work items waiting to be picked up (lag from consumer group)"
+    "description": "Number of work items waiting to be picked up"
   },
   {
     "name": "oldest_queued_at",

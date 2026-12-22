@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the memory_stores resource in the anthropic memory_stores service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -48,7 +48,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `&#123;memory_store_id&#125;` path parameter of subsequent calls."
+    "description": "The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session."
   },
   {
     "name": "name",
@@ -58,22 +58,22 @@ Successful response (OK)
   {
     "name": "archived_at",
     "type": "string (date-time)",
-    "description": "Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions."
+    "description": "When the memory store was archived, in RFC 3339, or `null` if it hasn't been.<br /><br />Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.<br /><br />See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving."
   },
   {
     "name": "created_at",
     "type": "string (date-time)",
-    "description": "Timestamp when the store was created."
+    "description": "When the memory store was created, in RFC 3339."
   },
   {
     "name": "description",
     "type": "string",
-    "description": "Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset."
+    "description": "Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset."
   },
   {
     "name": "metadata",
     "type": "object",
-    "description": "Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable."
+    "description": "Key-value pairs for your own use, such as the end user that the store belongs to.<br /><br />A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata."
   },
   {
     "name": "type",
@@ -83,7 +83,7 @@ Successful response (OK)
   {
     "name": "updated_at",
     "type": "string (date-time)",
-    "description": "Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this."
+    "description": "When the memory store was last changed, in RFC 3339.<br /><br />Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't."
   }
 ]} />
 </TabItem>
@@ -95,7 +95,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for the memory store (a `memstore_...` tagged ID). Use this when attaching the store to a session, or in the `&#123;memory_store_id&#125;` path parameter of subsequent calls."
+    "description": "The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session."
   },
   {
     "name": "name",
@@ -105,22 +105,22 @@ Successful response (OK)
   {
     "name": "archived_at",
     "type": "string (date-time)",
-    "description": "Timestamp when the store was archived, or `null` if active. Set once and never cleared; archiving is one-way. Archived stores are read-only and cannot be attached to new sessions."
+    "description": "When the memory store was archived, in RFC 3339, or `null` if it hasn't been.<br /><br />Archiving can't be undone. An archived store can't be attached to new sessions. You can't create or update its memories or update the store. You can still read and delete its memories, redact their versions, and delete the store.<br /><br />See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#archive-a-store) to learn more about archiving."
   },
   {
     "name": "created_at",
     "type": "string (date-time)",
-    "description": "Timestamp when the store was created."
+    "description": "When the memory store was created, in RFC 3339."
   },
   {
     "name": "description",
     "type": "string",
-    "description": "Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset."
+    "description": "Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent. Empty string when unset."
   },
   {
     "name": "metadata",
     "type": "object",
-    "description": "Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Returned on retrieve/list but not filterable."
+    "description": "Key-value pairs for your own use, such as the end user that the store belongs to.<br /><br />A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata."
   },
   {
     "name": "type",
@@ -130,7 +130,7 @@ Successful response (OK)
   {
     "name": "updated_at",
     "type": "string (date-time)",
-    "description": "Timestamp when the store's `name`, `description`, or `metadata` was last modified. Memory writes inside the store do not advance this."
+    "description": "When the memory store was last changed, in RFC 3339.<br /><br />Changing its `name`, `description`, or `metadata` updates it. Archiving the store does too. Changes to the store's memories don't."
   }
 ]} />
 </TabItem>
@@ -212,7 +212,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-memory_store_id">
     <td><CopyableCode code="memory_store_id" /></td>
     <td><code>string</code></td>
-    <td>ID of the memory store to archive (a `memstore_...` identifier). Required. Archiving is one-way and idempotent; archived stores cannot be unarchived. Enumerate IDs via `GET /v1/memory_stores`.</td>
+    <td>The ID of the memory store to archive (`memstore_...`).  Archiving can't be undone. Archiving a store that is already archived returns it unchanged.</td>
 </tr>
 <tr id="parameter-anthropic-workspace-id">
     <td><CopyableCode code="anthropic-workspace-id" /></td>
@@ -222,12 +222,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-created_at[gte]">
     <td><CopyableCode code="created_at[gte]" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Return only stores whose `created_at` is at or after this time (inclusive). Sent on the wire as `created_at[gte]`.</td>
+    <td>Return only memory stores created at or after this time (inclusive).</td>
 </tr>
 <tr id="parameter-created_at[lte]">
     <td><CopyableCode code="created_at[lte]" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Return only stores whose `created_at` is at or before this time (inclusive). Sent on the wire as `created_at[lte]`.</td>
+    <td>Return only memory stores created at or before this time (inclusive).</td>
 </tr>
 <tr id="parameter-include_archived">
     <td><CopyableCode code="include_archived" /></td>
@@ -336,15 +336,18 @@ updated_at
     - name: name
       value: "{{ name }}"
       description: |
-        Human-readable name for the store. Required; 1–255 characters; no control characters. The mount-path slug under \`/mnt/memory/\` is derived from this name (lowercased, non-alphanumeric runs collapsed to a hyphen). Names need not be unique within a workspace.
+        The name of the memory store, 1 to 255 characters long, without control characters. Names don't have to be unique in a workspace.
+        In a session, the store's directory under \`/mnt/memory/\` is based on this name. The name is lowercased and every run of characters other than ASCII letters and digits becomes one hyphen. The session's memory store resource gives the exact path in \`mount_path\`.
+        See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#how-the-agent-accesses-memory) to learn more about how agents access memory stores.
     - name: description
       value: "{{ description }}"
       description: |
-        Free-text description of what the store contains, up to 1024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent.
+        Free-text description of what the store contains, up to 1,024 characters. Included in the agent's system prompt when the store is attached, so word it to be useful to the agent.
     - name: metadata
       value: "{{ metadata }}"
       description: |
-        Arbitrary key-value tags for your own bookkeeping (such as the end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values up to 512 characters. Not visible to the agent.
+        Key-value pairs for your own use, such as the end user that the store belongs to. The agent doesn't see them.
+        A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters.
     - name: anthropic-workspace-id
       value: "{{ anthropic-workspace-id }}"
       description: Optional header to select the Workspace for this request. The value is a Workspace ID (for example, \`wrkspc_011CZkZaBF1tNoB5wlCeusgy\`).  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. (example: wrkspc_011CZkZaBF1tNoB5wlCeusgy)

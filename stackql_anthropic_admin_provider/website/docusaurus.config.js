@@ -1,8 +1,11 @@
 import {themes as prismThemes} from 'prism-react-renderer';
-import { createConfig } from './.shared-config/index.js';
+import { createConfig, withStructuredData } from './.shared-config/index.js';
 import { providerName, providerTitle } from './provider.js';
 
-const config = createConfig({
+// withStructuredData: JSON-LD via @stackql/docusaurus-plugin-structured-data
+// (the shared config README, "Structured data"). The landing page's front
+// matter carries softwareApplication: true (headerContent1.txt).
+const config = withStructuredData(createConfig({
   providerName,
   providerTitle,
   prismThemes,
@@ -12,7 +15,7 @@ const config = createConfig({
       faster: true,
     },
   },
-});
+}), { providerName, providerTitle });
 
 // Both Anthropic microsites are mastered in the stackql-provider-anthropic
 // monorepo - the shared config's providerRepo derivation
@@ -21,6 +24,38 @@ const config = createConfig({
 config.projectName = 'stackql-provider-anthropic';
 config.presets[0][1].docs.editUrl =
   'https://github.com/stackql-registry/stackql-provider-anthropic/edit/main/stackql_anthropic_admin_provider/website/';
+
+// withStructuredData names the source repository after the provider
+// (stackql-provider-<name>); this site is built from stackql-provider-anthropic.
+config.themeConfig.structuredData.softwareSourceCode = {
+  ...config.themeConfig.structuredData.softwareSourceCode,
+  name: 'stackql-provider-anthropic',
+  codeRepository: 'https://github.com/stackql-registry/stackql-provider-anthropic',
+};
+
+// Answer engine optimisation: llms.txt / llms-full.txt and Markdown
+// companion files for the docs, via @stackql/docusaurus-plugin-aeo. The
+// shared config does not wire it yet; the registration follows
+// stackql-deploy-rs.
+config.plugins = [
+  ...(config.plugins || []),
+  [
+    '@stackql/docusaurus-plugin-aeo',
+    {
+      llmsTxt: {
+        header: 'The StackQL anthropic_admin provider: SQL access to the Anthropic Admin API - organization members and invites, workspaces and workspace members, API keys, usage and cost reports, Claude Code analytics and rate limits.',
+        instanceSections: {
+          'docusaurus-plugin-content-docs@default': { title: 'Documentation', order: 1 },
+        },
+      },
+    },
+  ],
+  // The stackql-deploy template menu on resource pages, beside the Ask AI
+  // button at the right of the breadcrumb row (desktop only). It provides
+  // the breadcrumb row and renders the AEO plugin's Ask AI button in it, so
+  // it is listed after that plugin (the build fails otherwise).
+  '@stackql/docusaurus-plugin-stackql-deploy-template',
+];
 
 // Use the locally vendored registry-branded logos (STACKQL>> | REGISTRY)
 // instead of the shared config's hotlinked main-site wordmark -

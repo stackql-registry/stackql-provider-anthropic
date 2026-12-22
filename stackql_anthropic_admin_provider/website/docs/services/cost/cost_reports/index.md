@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic_admin resources using SQL
+description: "Query, deploy and manage the cost_reports resource in the anthropic_admin cost service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic_admin-provider-featured-image.png
 ---

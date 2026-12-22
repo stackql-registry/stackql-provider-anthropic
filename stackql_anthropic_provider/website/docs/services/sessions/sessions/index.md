@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the sessions resource in the anthropic sessions service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -98,7 +98,7 @@ Successful response (OK)
           {
             "name": "id",
             "type": "string",
-            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
           },
           {
             "name": "speed",
@@ -197,6 +197,11 @@ Successful response (OK)
                 "description": ""
               },
               {
+                "name": "url_sources",
+                "type": "object",
+                "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source."
+              },
+              {
                 "name": "user_location",
                 "type": "object",
                 "description": "Approximate user location for search result localization."
@@ -237,6 +242,18 @@ Successful response (OK)
                 "name": "type",
                 "type": "string",
                 "description": " (object)"
+              }
+            ]
+          },
+          {
+            "name": "permission_policy",
+            "type": "object",
+            "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (always_allow)"
               }
             ]
           }
@@ -350,8 +367,91 @@ Successful response (OK)
                 "name": "skills",
                 "type": "array",
                 "description": ""
+              },
+              {
+                "name": "execution_identity",
+                "type": "object",
+                "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal."
               }
             ]
+          },
+          {
+            "name": "workflows",
+            "type": "object",
+            "description": "Whether the agent can start workflow runs.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "inline_agents",
+                "type": "object",
+                "description": "Whether a run's plan can define inline agents, which are not saved."
+              },
+              {
+                "name": "predefined_agents",
+                "type": "array",
+                "description": "Full `agent` definitions of the predefined agents, which are saved agents that a run's plan can use."
+              }
+            ]
+          },
+          {
+            "name": "subagents",
+            "type": "object",
+            "description": "Whether the agent can spawn session threads.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "inline_agents",
+                "type": "object",
+                "description": "Whether the agent can define inline agents, which are not saved, when it spawns session threads."
+              },
+              {
+                "name": "predefined_agents",
+                "type": "array",
+                "description": "Full `agent` definitions of the predefined agents, which are saved agents that this agent can spawn as session threads."
+              }
+            ]
+          },
+          {
+            "name": "advisor",
+            "type": "object",
+            "description": "Whether the session's primary thread can consult an advisor model.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "model",
+                "type": "string",
+                "description": "The advisor model id."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "execution_identity",
+        "type": "object",
+        "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (aws_role)"
+          },
+          {
+            "name": "role_arn",
+            "type": "string",
+            "description": "The IAM role's ARN."
           }
         ]
       }
@@ -361,6 +461,18 @@ Successful response (OK)
     "name": "archived_at",
     "type": "string (date-time)",
     "description": "When the session was archived. Null if not archived."
+  },
+  {
+    "name": "async_tools",
+    "type": "object",
+    "description": "Whether the agent can keep working and respond to messages while its tool calls run.",
+    "children": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": " (enabled)"
+      }
+    ]
   },
   {
     "name": "budget",
@@ -576,17 +688,17 @@ Successful response (OK)
     "children": [
       {
         "name": "input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total input tokens consumed across all turns."
       },
       {
         "name": "output_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total output tokens generated across all turns."
       },
       {
         "name": "cache_read_input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total tokens read from prompt cache."
       },
       {
@@ -596,12 +708,12 @@ Successful response (OK)
         "children": [
           {
             "name": "ephemeral_1h_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 1-hour ephemeral cache entries."
           },
           {
             "name": "ephemeral_5m_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 5-minute ephemeral cache entries."
           }
         ]
@@ -712,7 +824,7 @@ Successful response (OK)
           {
             "name": "id",
             "type": "string",
-            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
           },
           {
             "name": "speed",
@@ -811,6 +923,11 @@ Successful response (OK)
                 "description": ""
               },
               {
+                "name": "url_sources",
+                "type": "object",
+                "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source."
+              },
+              {
                 "name": "user_location",
                 "type": "object",
                 "description": "Approximate user location for search result localization."
@@ -851,6 +968,18 @@ Successful response (OK)
                 "name": "type",
                 "type": "string",
                 "description": " (object)"
+              }
+            ]
+          },
+          {
+            "name": "permission_policy",
+            "type": "object",
+            "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (always_allow)"
               }
             ]
           }
@@ -964,8 +1093,91 @@ Successful response (OK)
                 "name": "skills",
                 "type": "array",
                 "description": ""
+              },
+              {
+                "name": "execution_identity",
+                "type": "object",
+                "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal."
               }
             ]
+          },
+          {
+            "name": "workflows",
+            "type": "object",
+            "description": "Whether the agent can start workflow runs.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "inline_agents",
+                "type": "object",
+                "description": "Whether a run's plan can define inline agents, which are not saved."
+              },
+              {
+                "name": "predefined_agents",
+                "type": "array",
+                "description": "Full `agent` definitions of the predefined agents, which are saved agents that a run's plan can use."
+              }
+            ]
+          },
+          {
+            "name": "subagents",
+            "type": "object",
+            "description": "Whether the agent can spawn session threads.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "inline_agents",
+                "type": "object",
+                "description": "Whether the agent can define inline agents, which are not saved, when it spawns session threads."
+              },
+              {
+                "name": "predefined_agents",
+                "type": "array",
+                "description": "Full `agent` definitions of the predefined agents, which are saved agents that this agent can spawn as session threads."
+              }
+            ]
+          },
+          {
+            "name": "advisor",
+            "type": "object",
+            "description": "Whether the session's primary thread can consult an advisor model.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "model",
+                "type": "string",
+                "description": "The advisor model id."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "execution_identity",
+        "type": "object",
+        "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (aws_role)"
+          },
+          {
+            "name": "role_arn",
+            "type": "string",
+            "description": "The IAM role's ARN."
           }
         ]
       }
@@ -975,6 +1187,18 @@ Successful response (OK)
     "name": "archived_at",
     "type": "string (date-time)",
     "description": "When the session was archived. Null if not archived."
+  },
+  {
+    "name": "async_tools",
+    "type": "object",
+    "description": "Whether the agent can keep working and respond to messages while its tool calls run.",
+    "children": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": " (enabled)"
+      }
+    ]
   },
   {
     "name": "budget",
@@ -1190,17 +1414,17 @@ Successful response (OK)
     "children": [
       {
         "name": "input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total input tokens consumed across all turns."
       },
       {
         "name": "output_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total output tokens generated across all turns."
       },
       {
         "name": "cache_read_input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total tokens read from prompt cache."
       },
       {
@@ -1210,12 +1434,12 @@ Successful response (OK)
         "children": [
           {
             "name": "ephemeral_1h_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 1-hour ephemeral cache entries."
           },
           {
             "name": "ephemeral_5m_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 5-minute ephemeral cache entries."
           }
         ]
@@ -1431,6 +1655,7 @@ deployment_id,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 metadata,
@@ -1460,6 +1685,7 @@ deployment_id,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 metadata,
@@ -1514,6 +1740,7 @@ resources,
 vault_ids,
 initial_events,
 budget,
+async_tools,
 "anthropic-workspace-id"
 )
 SELECT 
@@ -1525,6 +1752,7 @@ SELECT
 '{{ vault_ids }}',
 '{{ initial_events }}',
 '{{ budget }}',
+'{{ async_tools }}',
 '{{ anthropic-workspace-id }}'
 RETURNING
 id,
@@ -1532,6 +1760,7 @@ deployment_id,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 metadata,
@@ -1609,6 +1838,11 @@ vault_ids
         max_list_cost:
           currency: "{{ currency }}"
           amount: "{{ amount }}"
+    - name: async_tools
+      description: |
+        Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with \`enabled\`, session creation fails with an error if the model does not support async tools.
+      value:
+        type: "{{ type }}"
     - name: anthropic-workspace-id
       value: "{{ anthropic-workspace-id }}"
       description: Optional header to select the Workspace for this request. The value is a Workspace ID (for example, \`wrkspc_011CZkZaBF1tNoB5wlCeusgy\`).  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. (example: wrkspc_011CZkZaBF1tNoB5wlCeusgy)
@@ -1648,6 +1882,7 @@ deployment_id,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 metadata,

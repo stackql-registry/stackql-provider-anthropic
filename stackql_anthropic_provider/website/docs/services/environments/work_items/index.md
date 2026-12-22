@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the work_items resource in the anthropic environments service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -226,21 +226,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-work_id"><code>work_id</code></a></td>
     <td><a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
-    <td>Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />Retrieve detailed information about a specific work item.</td>
+    <td>Retrieve detailed information about a specific work item.<br /><br />This endpoint accepts a Claude API key. It rejects the environment key and the work item's `secret`. On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) or [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), use that platform's credentials instead.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a></td>
     <td></td>
-    <td>Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />List work items in an environment.</td>
+    <td>List work items in an environment.<br /><br />This endpoint accepts the environment key as a bearer token. It rejects a Claude API key. On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) or [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), use that platform's credentials instead.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-work_id"><code>work_id</code></a>, <a href="#parameter-metadata"><code>metadata</code></a></td>
     <td><a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
-    <td>Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />Update work item metadata with merge semantics.</td>
+    <td>Update work item metadata with merge semantics.<br /><br />This endpoint accepts a Claude API key. It rejects the environment key and the work item's `secret`. On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) or [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), use that platform's credentials instead.</td>
 </tr>
 <tr>
     <td><a href="#poll"><CopyableCode code="poll" /></a></td>
@@ -268,7 +268,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-work_id"><code>work_id</code></a></td>
     <td><a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
-    <td>Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />Stop a work item, initiating graceful or forced shutdown.</td>
+    <td>Stop a work item, initiating graceful or forced shutdown.</td>
 </tr>
 </tbody>
 </table>
@@ -314,7 +314,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-expected_last_heartbeat">
     <td><CopyableCode code="expected_last_heartbeat" /></td>
     <td><code>string</code></td>
-    <td>Expected last_heartbeat for conditional update (optimistic concurrency). Use literal 'NO_HEARTBEAT' to claim an unclaimed lease (first heartbeat). For subsequent heartbeats, echo the server's previous last_heartbeat value exactly. Returns 412 Precondition Failed if the actual value doesn't match.</td>
+    <td>Expected last_heartbeat for conditional update (optimistic concurrency). Use literal 'NO_HEARTBEAT' to claim an unclaimed lease (first heartbeat). For subsequent heartbeats, echo the server's previous last_heartbeat value exactly. Returns 412 Precondition Failed if the actual value doesn't match. The server does not compare the value when the work item is 'stopping' or 'stopped'.</td>
 </tr>
 <tr id="parameter-reclaim_older_than_ms">
     <td><CopyableCode code="reclaim_older_than_ms" /></td>
@@ -335,7 +335,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />Retrieve detailed information about a specific work item.
+Retrieve detailed information about a specific work item.<br /><br />This endpoint accepts a Claude API key. It rejects the environment key and the work item's `secret`. On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) or [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), use that platform's credentials instead.
 
 ```sql
 SELECT
@@ -361,7 +361,7 @@ AND "anthropic-workspace-id" = '{{ anthropic-workspace-id }}'
 </TabItem>
 <TabItem value="list">
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />List work items in an environment.
+List work items in an environment.<br /><br />This endpoint accepts the environment key as a bearer token. It rejects a Claude API key. On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) or [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), use that platform's credentials instead.
 
 ```sql
 SELECT
@@ -396,7 +396,7 @@ WHERE environment_id = '{{ environment_id }}' -- required
 >
 <TabItem value="update">
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />Update work item metadata with merge semantics.
+Update work item metadata with merge semantics.<br /><br />This endpoint accepts a Claude API key. It rejects the environment key and the work item's `secret`. On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) or [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), use that platform's credentials instead.
 
 ```sql
 UPDATE anthropic.environments.work_items
@@ -475,7 +475,7 @@ EXEC anthropic.environments.work_items.heartbeat
 </TabItem>
 <TabItem value="stop">
 
-Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly.<br /><br />Stop a work item, initiating graceful or forced shutdown.
+Stop a work item, initiating graceful or forced shutdown.
 
 ```sql
 EXEC anthropic.environments.work_items.stop 

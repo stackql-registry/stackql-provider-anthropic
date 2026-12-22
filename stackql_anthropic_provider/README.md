@@ -1,12 +1,12 @@
 # `anthropic` StackQL provider
 
-The user/inference surface of the Anthropic API: 12 services / 27 resources
-(+1 view) / 108 methods, generated from the OpenAPI spec bundled in
-`anthropics/anthropic-sdk-python` (244 operations, pinned in
-`factory/spec-snapshot.json`) - 100% spec coverage minus a documented 136-op
+The user/inference surface of the Anthropic API: 12 services / 29 resources
+(+1 view) / 115 methods, generated from the OpenAPI spec bundled in
+`anthropics/anthropic-sdk-python` (500 operations, pinned in
+`factory/spec-snapshot.json`) - 100% spec coverage minus a documented 385-op
 exclusion list (SSE streams, OAuth-only tunnels, beta twins of GA ops, the
-hard-deprecated `/v1/complete`, the Admin API ops reserved for
-`anthropic_admin`), enforced in CI.
+`?bedrock=true` twins of the managed-agents ops, the Admin API ops reserved for
+`anthropic_admin` or excluded by key type), enforced in CI.
 
 - Auth: `ANTHROPIC_API_KEY` (workspace-scoped `sk-ant-api...` key) sent as `x-api-key`
 - `anthropic-version` (and per-endpoint `anthropic-beta` flags) are sent automatically;

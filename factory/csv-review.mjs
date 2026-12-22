@@ -63,6 +63,30 @@ const REVIEW = {
   'dreams.yaml::/v1/dreams/{dream_id}?beta=true::get': ['dreams', 'get', 'select', ''],
   'dreams.yaml::/v1/dreams/{dream_id}/cancel?beta=true::post': ['dreams', 'cancel', 'exec', ''],
   'dreams.yaml::/v1/dreams/{dream_id}/archive?beta=true::post': ['dreams', 'archive', 'exec', ''],
+
+  // ---- 2026-12-22 re-pin (spec 09db1141..., 500 ops) ---------------------
+  // user_profiles went GA (anthropic 2.24.0: top-level resource, no beta
+  // header): the GA paths take over the mappings the beta twins carried
+  // (same resource, methods and verbs); the beta twins are excluded
+  // (factory/exclusions.yaml, beta_duplicates_of_ga_user_profiles). New on
+  // the GA surface: delete, and action URLs (EXEC, like the beta-only
+  // create_enrollment_url, which keeps its bootstrap row).
+  'user_profiles.yaml::/v1/user_profiles::get': ['user_profiles', 'list', 'select', '$.data'],
+  'user_profiles.yaml::/v1/user_profiles::post': ['user_profiles', 'create', 'insert', ''],
+  'user_profiles.yaml::/v1/user_profiles/{user_profile_id}::get': ['user_profiles', 'get', 'select', ''],
+  'user_profiles.yaml::/v1/user_profiles/{user_profile_id}::post': ['user_profiles', 'update', 'update', ''],
+  'user_profiles.yaml::/v1/user_profiles/{user_profile_id}::delete': ['user_profiles', 'delete', 'delete', ''],
+  'user_profiles.yaml::/v1/user_profiles/{user_profile_id}/action_urls::post': ['user_profiles', 'create_action_url', 'exec', ''],
+  // beta-only user_profiles surfaces with no GA twin (new resources in the
+  // user_profiles service): eligibility lists (approved platforms only;
+  // list/get SELECT, the octet-stream content download EXEC per CLAUDE.md
+  // rule 8) and the Google-managed data controls of a profile (get SELECT,
+  // POST update UPDATE, the convention for POST-on-item updates).
+  'user_profiles.yaml::/v1/user_profiles/eligibility_lists?beta=true::get': ['eligibility_lists', 'list', 'select', '$.data'],
+  'user_profiles.yaml::/v1/user_profiles/eligibility_lists/{eligibility_list_id}?beta=true::get': ['eligibility_lists', 'get', 'select', ''],
+  'user_profiles.yaml::/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content?beta=true::get': ['eligibility_lists', 'download', 'exec', ''],
+  'user_profiles.yaml::/v1/user_profiles/{user_profile_id}/providers/google/data_controls?beta=true::get': ['google_data_controls', 'get', 'select', ''],
+  'user_profiles.yaml::/v1/user_profiles/{user_profile_id}/providers/google/data_controls?beta=true::post': ['google_data_controls', 'update', 'update', ''],
 };
 
 // The CSV is comma-separated with no quoted fields in this repo (op

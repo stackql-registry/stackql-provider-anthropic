@@ -19,8 +19,19 @@
 #   - user_profiles: user-profiles-2026-03-24 -> user-profiles-2026-08-18
 #   - dreams (new research-preview service): dreaming-2026-04-21
 #   - tunnels carry mcp-tunnels-2026-06-22 but stay excluded (OAuth-only)
+# Re-verified against anthropic 2.24.0 (2026-12-22 re-pin):
+#   - managed-agents, agent-memory and dreaming defaults unchanged
+#   - user_profiles went GA (top-level `user_profiles` resource, no header);
+#     the remaining beta user-profile ops send no default flag in 2.24.0
+#     (create_enrollment_url), so `/v1/user_profiles` moved to `no_default`,
+#     except two endpoints whose SDK methods always send a flag:
+#       eligibility lists      platform-efs-attestation-2026-11-05
+#       Google data controls   user-profiles-2026-09-04,google-managed-data-controls-2026-09-01
+#     (matched first: the more specific prefixes are listed before the
+#     generic ones)
+#   - the `?bedrock=true` twins and the Admin API flags are excluded ops
 
-extracted_from: anthropic==1.5.0
+extracted_from: anthropic==2.24.0
 flags:
   /v1/agents: managed-agents-2026-04-01
   /v1/deployment_runs: managed-agents-2026-04-01
@@ -29,7 +40,8 @@ flags:
   /v1/sessions: managed-agents-2026-04-01
   /v1/vaults: managed-agents-2026-04-01
   /v1/memory_stores: agent-memory-2026-07-22
-  /v1/user_profiles: user-profiles-2026-08-18
+  /v1/user_profiles/eligibility_lists: platform-efs-attestation-2026-11-05
+  /v1/user_profiles/{user_profile_id}/providers/google/data_controls: user-profiles-2026-09-04,google-managed-data-controls-2026-09-01
   /v1/dreams: dreaming-2026-04-21
   # Beta twins of GA messages/batches/models/files/skills are excluded (see
   # exclusions.yaml) so need no default here:
@@ -37,6 +49,7 @@ flags:
   #   /v1/messages/batches?beta=true    message-batches-2024-09-24
   #   /v1/files?beta=true               (SDK 1.5.0 sends no default flag)
   #   /v1/skills?beta=true              (SDK 1.5.0 sends no default flag)
+  #   /v1/user_profiles?beta=true       (GA since the 2026-12-22 re-pin)
 
 # Beta (`?beta=true`) path prefixes whose ops keep the anthropic-beta header
 # OPTIONAL WITHOUT a default: the SDK sends no flag for them and the server
@@ -45,3 +58,4 @@ flags:
 no_default:
   - /v1/skills
   - /v1/files
+  - /v1/user_profiles

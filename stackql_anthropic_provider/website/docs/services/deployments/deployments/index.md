@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the deployments resource in the anthropic deployments service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -86,6 +86,18 @@ Successful response (OK)
     "name": "archived_at",
     "type": "string (date-time)",
     "description": "Time the deployment was archived. Null if not archived."
+  },
+  {
+    "name": "async_tools",
+    "type": "object",
+    "description": "Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.",
+    "children": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": " (enabled)"
+      }
+    ]
   },
   {
     "name": "budget",
@@ -422,6 +434,18 @@ Successful response (OK)
     "name": "archived_at",
     "type": "string (date-time)",
     "description": "Time the deployment was archived. Null if not archived."
+  },
+  {
+    "name": "async_tools",
+    "type": "object",
+    "description": "Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.",
+    "children": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": " (enabled)"
+      }
+    ]
   },
   {
     "name": "budget",
@@ -859,6 +883,7 @@ name,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 description,
@@ -888,6 +913,7 @@ name,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 description,
@@ -938,6 +964,7 @@ resources,
 metadata,
 schedule,
 budget,
+async_tools,
 "anthropic-workspace-id"
 )
 SELECT 
@@ -951,6 +978,7 @@ SELECT
 '{{ metadata }}',
 '{{ schedule }}',
 '{{ budget }}',
+'{{ async_tools }}',
 '{{ anthropic-workspace-id }}'
 RETURNING
 id,
@@ -958,6 +986,7 @@ name,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 description,
@@ -1046,6 +1075,11 @@ vault_ids
         max_list_cost:
           currency: "{{ currency }}"
           amount: "{{ amount }}"
+    - name: async_tools
+      description: |
+        Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With \`enabled\`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to \`{"type": "disabled"}\`.
+      value:
+        type: "{{ type }}"
     - name: anthropic-workspace-id
       value: "{{ anthropic-workspace-id }}"
       description: Optional header to select the Workspace for this request. The value is a Workspace ID (for example, \`wrkspc_011CZkZaBF1tNoB5wlCeusgy\`).  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. (example: wrkspc_011CZkZaBF1tNoB5wlCeusgy)
@@ -1080,7 +1114,8 @@ initial_events = '{{ initial_events }}',
 resources = '{{ resources }}',
 metadata = '{{ metadata }}',
 schedule = '{{ schedule }}',
-budget = '{{ budget }}'
+budget = '{{ budget }}',
+async_tools = '{{ async_tools }}'
 WHERE 
 deployment_id = '{{ deployment_id }}' --required
 WHERE "anthropic-workspace-id" = '{{ anthropic-workspace-id}}'
@@ -1090,6 +1125,7 @@ name,
 environment_id,
 agent,
 archived_at,
+async_tools,
 budget,
 created_at,
 description,

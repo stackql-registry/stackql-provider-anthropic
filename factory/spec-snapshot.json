@@ -1,12 +1,12 @@
 {
   "source": "anthropics/anthropic-sdk-python:scripts/mock-spec.json.gz",
   "bundled_spec_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/scripts/mock-spec.json.gz",
-  "bundled_spec_sha256": "d721a6487a161bd44bbdacb09c1406a0891c9162e68887aacae463577e87a53a",
+  "bundled_spec_sha256": "09db1141c7385dca5426a6304d4ea0a6edd540a6285478450d2bc232d0f54467",
   "openapi": "3.1.0",
-  "paths": 210,
-  "operations": 321,
-  "configured_endpoints": 308,
-  "pinned": "2026-10-06",
+  "paths": 329,
+  "operations": 500,
+  "configured_endpoints": 488,
+  "pinned": "2026-12-22",
   "superseded": {
     "note": "Stainless-hosted spec that .stats.yml pointed at before anthropic-sdk-python f9b0cf2 (2026-09-03); historical provenance only",
     "openapi_spec_url": "https://storage.googleapis.com/stainless-sdk-openapi-specs/anthropic/anthropic-506a5ad71d522b4ae56ac3429380486647af1f92eddde80603480fb592d62b54.yml",

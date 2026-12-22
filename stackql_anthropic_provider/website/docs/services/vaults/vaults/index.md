@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage anthropic resources using SQL
+description: "Query, deploy and manage the vaults resource in the anthropic vaults service using SQL"
 custom_edit_url: null
 image: /img/stackql-anthropic-provider-featured-image.png
 ---
@@ -48,7 +48,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for the vault."
+    "description": "The unique ID of the vault (`vlt_...`)."
   },
   {
     "name": "display_name",
@@ -90,7 +90,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for the vault."
+    "description": "The unique ID of the vault (`vlt_...`)."
   },
   {
     "name": "display_name",
@@ -212,7 +212,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-include_archived">
     <td><CopyableCode code="include_archived" /></td>
     <td><code>boolean</code></td>
-    <td>Whether to include archived vaults in the results.</td>
+    <td>Whether to include archived vaults in the results. Defaults to `false`.</td>
 </tr>
 </tbody>
 </table>
