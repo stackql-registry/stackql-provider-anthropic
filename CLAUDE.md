@@ -326,7 +326,7 @@ resources, threads, thread_events) · skills (skills, versions) · user_profiles
 (user_profiles, eligibility_lists, google_data_controls) · vaults (vaults, credentials) ·
 dreams (dreams).
 
-Added 2026-12-22 (spec re-pin, see NOTES.md section 10; PENDING CONFIRMATION): two
+Added 2026-12-22 (spec re-pin, see NOTES.md section 10; user-confirmed 2026-12-22): two
 resources in the existing `user_profiles` service for the beta-only ops with no GA twin -
 `eligibility_lists` (list/get SELECT, content download EXEC; approved platforms only) and
 `google_data_controls` (get SELECT, update UPDATE). user_profiles itself moved to the GA
