@@ -4,7 +4,7 @@
 // the local file registry - no network, no server, no credentials. Runs
 // SHOW SERVICES / SHOW RESOURCES / SHOW METHODS and DESCRIBE EXTENDED over
 // representative resources and asserts the expected surface (12 services,
-// 27 resources + 1 view), the verb mappings the CSV pins, and a structural
+// 29 resources + 1 view), the verb mappings the CSV pins, and a structural
 // pass over the generated documents (cursor pagination, LIMIT pushdown,
 // header defaults, the auth block).
 // Exit 1 on any failure.
@@ -72,7 +72,7 @@ const EXPECTED_RESOURCES = {
   memory_stores: ['memories', 'memory_stores', 'memory_versions'],
   sessions: ['events', 'resources', 'sessions', 'thread_events', 'threads'],
   skills: ['skills', 'versions'],
-  user_profiles: ['user_profiles'],
+  user_profiles: ['eligibility_lists', 'google_data_controls', 'user_profiles'],
   vaults: ['credentials', 'vaults'],
 };
 
@@ -179,9 +179,9 @@ for (const d of Object.values(docs)) for (const res of Object.values(d.component
 const sqlVerbNames = (f, res) => Object.values(docs[f].components['x-stackQL-resources'][res].sqlVerbs || {}).flat().map((x) => x.$ref.split('/').pop());
 check('multipart uploads/creates are exec-only in the documents (files.upload, skills.create, skills.versions.create in no sqlVerbs list)', !sqlVerbNames('files.yaml', 'files').includes('upload') && !sqlVerbNames('skills.yaml', 'skills').includes('create') && !sqlVerbNames('skills.yaml', 'versions').includes('create'));
 check('dreams.dreams sqlVerbs: select get/list, insert create; cancel/archive exec-only', JSON.stringify(sqlVerbNames('dreams.yaml', 'dreams').sort()) === JSON.stringify(['create', 'get', 'list']));
-check('21 cursor-paginated list methods', paginated === 21, `got ${paginated}`);
-check('23 LIMIT (top) pushdowns', pushdowns === 23, `got ${pushdowns}`);
-check('30 body-bearing methods bound (naive translate + request.mediaType)', bodyBound === 30, `got ${bodyBound}`);
+check('22 cursor-paginated list methods', paginated === 22, `got ${paginated}`);
+check('24 LIMIT (top) pushdowns', pushdowns === 24, `got ${pushdowns}`);
+check('32 body-bearing methods bound (naive translate + request.mediaType)', bodyBound === 32, `got ${bodyBound}`);
 check('messages.messages.create is bound to application/json with naive translate', methods('messages.yaml', 'messages').create.request?.mediaType === 'application/json' && methods('messages.yaml', 'messages').create.config?.requestBodyTranslate?.algorithm === 'naive');
 
 // header parameter policy
@@ -200,7 +200,11 @@ check(`anthropic-version default 2023-06-01 on every op (${opsTotal})`, versionD
 const betaOf = (f, ref) => paramsOf(f, opOf(f, ref)).find((p) => p.in === 'header' && p.name === 'anthropic-beta');
 check('agents list: anthropic-beta default managed-agents-2026-04-01', betaOf('agents.yaml', methods('agents.yaml', 'agents').list.operation.$ref)?.schema?.default === 'managed-agents-2026-04-01');
 check('dreams list: anthropic-beta default dreaming-2026-04-21', betaOf('dreams.yaml', methods('dreams.yaml', 'dreams').list.operation.$ref)?.schema?.default === 'dreaming-2026-04-21');
-check('user_profiles list: anthropic-beta default user-profiles-2026-08-18', betaOf('user_profiles.yaml', methods('user_profiles.yaml', 'user_profiles').list.operation.$ref)?.schema?.default === 'user-profiles-2026-08-18');
+check('user_profiles list (GA path since the 2026-12-22 re-pin): no anthropic-beta param', !betaOf('user_profiles.yaml', methods('user_profiles.yaml', 'user_profiles').list.operation.$ref));
+const upEnroll = betaOf('user_profiles.yaml', methods('user_profiles.yaml', 'user_profiles').create_enrollment_url.operation.$ref);
+check('user_profiles.create_enrollment_url (beta-keyed, no SDK flag in 2.24.0): anthropic-beta optional with NO default', upEnroll && upEnroll.required === false && upEnroll.schema?.default === undefined, JSON.stringify(upEnroll));
+check('eligibility_lists list: anthropic-beta default platform-efs-attestation-2026-11-05', betaOf('user_profiles.yaml', methods('user_profiles.yaml', 'eligibility_lists').list.operation.$ref)?.schema?.default === 'platform-efs-attestation-2026-11-05');
+check('google_data_controls get: anthropic-beta default user-profiles-2026-09-04,google-managed-data-controls-2026-09-01', betaOf('user_profiles.yaml', methods('user_profiles.yaml', 'google_data_controls').get.operation.$ref)?.schema?.default === 'user-profiles-2026-09-04,google-managed-data-controls-2026-09-01');
 const skillDl = betaOf('skills.yaml', methods('skills.yaml', 'versions').download.operation.$ref);
 check('skills.versions.download (beta-keyed, no SDK flag): anthropic-beta optional with NO default', skillDl && skillDl.required === false && skillDl.schema?.default === undefined, JSON.stringify(skillDl));
 check('files list (GA path): no anthropic-beta param', !betaOf('files.yaml', methods('files.yaml', 'files').list.operation.$ref));

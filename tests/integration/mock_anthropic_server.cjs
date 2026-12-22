@@ -36,9 +36,14 @@ const { URL } = require('url');
 
 const port = Number(process.argv[2] || 8990);
 
-// Mirrors factory/beta-flags.yaml (anthropic==1.5.0). Prefixes mapped to
+// Mirrors factory/beta-flags.yaml (anthropic==2.24.0). Prefixes mapped to
 // null are beta paths the SDK sends no flag for: the header is accepted but
-// not required.
+// not required. A comma-separated value means every listed flag is
+// required. First match wins, so the specific user_profiles prefixes come
+// before the generic one; BETA_PATTERNS covers prefixes with a path param.
+const BETA_PATTERNS = [
+  [/^\/v1\/user_profiles\/[^/]+\/providers\/google\/data_controls$/, 'user-profiles-2026-09-04,google-managed-data-controls-2026-09-01'],
+];
 const BETA_FLAGS = {
   '/v1/agents': 'managed-agents-2026-04-01',
   '/v1/deployment_runs': 'managed-agents-2026-04-01',
@@ -47,7 +52,8 @@ const BETA_FLAGS = {
   '/v1/sessions': 'managed-agents-2026-04-01',
   '/v1/vaults': 'managed-agents-2026-04-01',
   '/v1/memory_stores': 'agent-memory-2026-07-22',
-  '/v1/user_profiles': 'user-profiles-2026-08-18',
+  '/v1/user_profiles/eligibility_lists': 'platform-efs-attestation-2026-11-05',
+  '/v1/user_profiles': null,
   '/v1/dreams': 'dreaming-2026-04-21',
   '/v1/skills': null,
   '/v1/files': null,
@@ -125,6 +131,9 @@ const ok = (res, obj, code = 200) => {
 // may be null for no-default beta paths), so an unknown beta path still
 // needs SOME anthropic-beta header.
 function betaFlagFor(pathname) {
+  for (const [re, flag] of BETA_PATTERNS) {
+    if (re.test(pathname)) return { known: true, flag };
+  }
   for (const [prefix, flag] of Object.entries(BETA_FLAGS)) {
     if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return { known: true, flag };
   }
@@ -157,7 +166,8 @@ const server = http.createServer((req, res) => {
   if (u.searchParams.get('beta') === 'true') {
     const { known, flag: wanted } = betaFlagFor(pathname);
     const got = req.headers['anthropic-beta'];
-    if (wanted && (!got || !String(got).split(',').includes(wanted))) {
+    const gotFlags = String(got || '').split(',').map((x) => x.trim());
+    if (wanted && (!got || !wanted.split(',').every((w) => gotFlags.includes(w)))) {
       return err(res, 400, 'invalid_request_error',
         `beta path requires anthropic-beta: ${wanted}; got: ${got || '(none)'}`);
     }
@@ -329,6 +339,25 @@ const server = http.createServer((req, res) => {
       const s = skills.find((x) => x.id === skillMatch[1]);
       if (!s) return err(res, 404, 'not_found_error', `no skill ${skillMatch[1]}`);
       return ok(res, s);
+    }
+
+    // ---- user_profiles (GA since the 2026-12-22 re-pin: no beta header) ------
+    if (pathname === '/v1/user_profiles' && req.method === 'GET') {
+      if (u.searchParams.get('beta') === 'true') return err(res, 400, 'invalid_request_error', 'the provider must use the GA user_profiles path');
+      const mk = (id, name) => ({
+        id, type: 'user_profile', name, access_type: 'individual', external_user_details: null,
+        enforcement_status: 'active', enforcement_actions: [], programs: [], metadata: {},
+        created_at: '2026-12-01T00:00:00Z', updated_at: '2026-12-01T00:00:00Z',
+      });
+      return ok(res, { data: [mk('uprof_01', 'seed-profile-1'), mk('uprof_02', 'seed-profile-2')], next_page: null });
+    }
+    // Google-managed data controls (beta; both flags required, see BETA_PATTERNS)
+    const gdcMatch = pathname.match(/^\/v1\/user_profiles\/([^/]+)\/providers\/google\/data_controls$/);
+    if (gdcMatch && req.method === 'GET') {
+      return ok(res, {
+        type: 'google_managed_data_controls', user_profile_id: gdcMatch[1], cmek: null,
+        updated_at: null, storage: null, bucket_label_value: 'stackql-mock',
+      });
     }
 
     // ---- dreams (beta; stateful lifecycle + 2-page cursor list) ----------------

@@ -61,6 +61,11 @@ Successful response (OK)
     "description": "The session this thread belongs to."
   },
   {
+    "name": "workflow_run_id",
+    "type": "string",
+    "description": "Identifier of the workflow run that created the thread, or `null` for any other thread."
+  },
+  {
     "name": "agent",
     "type": "object",
     "description": "Resolved agent definition for this thread. Snapshot of the agent at thread creation time.",
@@ -98,7 +103,7 @@ Successful response (OK)
           {
             "name": "id",
             "type": "string",
-            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
           },
           {
             "name": "speed",
@@ -197,6 +202,11 @@ Successful response (OK)
                 "description": ""
               },
               {
+                "name": "url_sources",
+                "type": "object",
+                "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source."
+              },
+              {
                 "name": "user_location",
                 "type": "object",
                 "description": "Approximate user location for search result localization."
@@ -237,6 +247,18 @@ Successful response (OK)
                 "name": "type",
                 "type": "string",
                 "description": " (object)"
+              }
+            ]
+          },
+          {
+            "name": "permission_policy",
+            "type": "object",
+            "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (always_allow)"
               }
             ]
           }
@@ -283,6 +305,23 @@ Successful response (OK)
             "name": "version",
             "type": "string",
             "description": ""
+          }
+        ]
+      },
+      {
+        "name": "execution_identity",
+        "type": "object",
+        "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (aws_role)"
+          },
+          {
+            "name": "role_arn",
+            "type": "string",
+            "description": "The IAM role's ARN."
           }
         ]
       }
@@ -342,17 +381,17 @@ Successful response (OK)
     "children": [
       {
         "name": "input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total input tokens consumed across all turns."
       },
       {
         "name": "output_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total output tokens generated across all turns."
       },
       {
         "name": "cache_read_input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total tokens read from prompt cache."
       },
       {
@@ -362,12 +401,12 @@ Successful response (OK)
         "children": [
           {
             "name": "ephemeral_1h_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 1-hour ephemeral cache entries."
           },
           {
             "name": "ephemeral_5m_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 5-minute ephemeral cache entries."
           }
         ]
@@ -436,6 +475,11 @@ Successful response (OK)
     "description": "The session this thread belongs to."
   },
   {
+    "name": "workflow_run_id",
+    "type": "string",
+    "description": "Identifier of the workflow run that created the thread, or `null` for any other thread."
+  },
+  {
     "name": "agent",
     "type": "object",
     "description": "Resolved agent definition for this thread. Snapshot of the agent at thread creation time.",
@@ -473,7 +517,7 @@ Successful response (OK)
           {
             "name": "id",
             "type": "string",
-            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
           },
           {
             "name": "speed",
@@ -572,6 +616,11 @@ Successful response (OK)
                 "description": ""
               },
               {
+                "name": "url_sources",
+                "type": "object",
+                "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source."
+              },
+              {
                 "name": "user_location",
                 "type": "object",
                 "description": "Approximate user location for search result localization."
@@ -612,6 +661,18 @@ Successful response (OK)
                 "name": "type",
                 "type": "string",
                 "description": " (object)"
+              }
+            ]
+          },
+          {
+            "name": "permission_policy",
+            "type": "object",
+            "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (always_allow)"
               }
             ]
           }
@@ -658,6 +719,23 @@ Successful response (OK)
             "name": "version",
             "type": "string",
             "description": ""
+          }
+        ]
+      },
+      {
+        "name": "execution_identity",
+        "type": "object",
+        "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (aws_role)"
+          },
+          {
+            "name": "role_arn",
+            "type": "string",
+            "description": "The IAM role's ARN."
           }
         ]
       }
@@ -717,17 +795,17 @@ Successful response (OK)
     "children": [
       {
         "name": "input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total input tokens consumed across all turns."
       },
       {
         "name": "output_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total output tokens generated across all turns."
       },
       {
         "name": "cache_read_input_tokens",
-        "type": "integer (int32)",
+        "type": "integer (int64)",
         "description": "Total tokens read from prompt cache."
       },
       {
@@ -737,12 +815,12 @@ Successful response (OK)
         "children": [
           {
             "name": "ephemeral_1h_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 1-hour ephemeral cache entries."
           },
           {
             "name": "ephemeral_5m_input_tokens",
-            "type": "integer (int32)",
+            "type": "integer (int64)",
             "description": "Tokens used to create 5-minute ephemeral cache entries."
           }
         ]
@@ -818,7 +896,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-session_id"><code>session_id</code></a></td>
-    <td><a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
+    <td><a href="#parameter-statuses[]"><code>statuses[]</code></a>, <a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
     <td></td>
 </tr>
 <tr>
@@ -852,12 +930,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-thread_id">
     <td><CopyableCode code="thread_id" /></td>
     <td><code>string</code></td>
-    <td> (example: sthr_011CZkZVWa6oIjw0rgXZpnBt)</td>
+    <td> (example: sthr_011CZkZVWa6oJjw1rgXZpnBt)</td>
 </tr>
 <tr id="parameter-anthropic-workspace-id">
     <td><CopyableCode code="anthropic-workspace-id" /></td>
     <td><code>string</code></td>
     <td>Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. (example: wrkspc_011CZkZaBF1tNoB5wlCeusgy)</td>
+</tr>
+<tr id="parameter-statuses[]">
+    <td><CopyableCode code="statuses[]" /></td>
+    <td><code>array</code></td>
+    <td>Return only threads that have one of these statuses.  Repeat the parameter to give more than one status. Leave it out to return threads of every status.</td>
 </tr>
 </tbody>
 </table>
@@ -880,6 +963,7 @@ SELECT
 id,
 parent_thread_id,
 session_id,
+workflow_run_id,
 agent,
 archived_at,
 created_at,
@@ -904,6 +988,7 @@ SELECT
 id,
 parent_thread_id,
 session_id,
+workflow_run_id,
 agent,
 archived_at,
 created_at,
@@ -914,6 +999,7 @@ updated_at,
 usage
 FROM anthropic.sessions.threads
 WHERE session_id = '{{ session_id }}' -- required
+AND "statuses[]" = '{{ statuses[] }}'
 AND "anthropic-workspace-id" = '{{ anthropic-workspace-id }}'
 ;
 ```

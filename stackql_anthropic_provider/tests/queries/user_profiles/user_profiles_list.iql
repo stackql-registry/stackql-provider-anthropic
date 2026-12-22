@@ -1,0 +1,2 @@
+SELECT id, name, enforcement_status
+FROM anthropic.user_profiles.user_profiles;

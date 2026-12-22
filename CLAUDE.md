@@ -57,7 +57,7 @@ pre-pass  custom script:
             - inject `anthropic-version` header param: required:false, default '2023-06-01'
             - stamp per-endpoint `anthropic-beta` defaults from the beta-flag table (below);
               prefixes under beta-flags.yaml `no_default` keep the header optional, no default
-            - drop excluded ops (factory/exclusions.yaml, 136 ops in 9 groups)
+            - drop excluded ops (factory/exclusions.yaml, 385 ops in 10 groups at the 2026-12-22 pin)
 split     monolithic spec → per-service specs using the path→service map (taxonomy below;
           the spec has no tags)
 normalize @stackql/provider-utils `normalize` (anyOf/oneOf→allOf rewrite + merge; opaque
@@ -170,12 +170,15 @@ The spec declares the `anthropic-beta` header but NOT the per-endpoint flag cons
 (that's Stainless config). Maintain a small checked-in table
 (`factory/beta-flags.yaml`), extracted at build time from the published PyPI `anthropic`
 package (`pip download anthropic` → grep resource modules for
-`extra_headers = {"anthropic-beta": "<flag>"`). **Verified against anthropic==1.5.0
-(2026-09-15)** (0.116.0 on 2026-07-08 before that). Actual table (checked into
+`extra_headers = {"anthropic-beta": "<flag>"`). **Verified against anthropic==2.24.0
+(2026-12-22)** (1.5.0 on 2026-09-15, 0.116.0 on 2026-07-08 before that). Actual table (checked into
 `factory/beta-flags.yaml`): `managed-agents-2026-04-01`
 (agents/deployments/deployment_runs/environments/sessions/vaults),
-`agent-memory-2026-07-22` (memory_stores), `user-profiles-2026-08-18` (user_profiles,
-was `-2026-03-24`), `dreaming-2026-04-21` (dreams). Files and skills are GA in the SDK
+`agent-memory-2026-07-22` (memory_stores), `dreaming-2026-04-21` (dreams);
+user_profiles is GA since the 2026-12-22 re-pin (no flag; the beta-only enrollment URL
+op sends none in 2.24.0, `no_default`), except eligibility lists
+(`platform-efs-attestation-2026-11-05`) and Google data controls
+(`user-profiles-2026-09-04,google-managed-data-controls-2026-09-01`). Files and skills are GA in the SDK
 since 1.x (top-level resources, no flag) — the provider maps the GA `/v1/files` and
 `/v1/skills` paths and excludes their beta twins; the SDK's beta files/skills modules send
 no default flag any more, so the one surviving beta-only op (skill version content
@@ -313,14 +316,23 @@ client-side alias. Emit the bracketed wire names (backtick-quoted in SQL samples
 
 ## Taxonomies (agreed — changes need explicit confirmation)
 
-### `anthropic` — 12 services, 27 resources (+1 view), 108 methods
+### `anthropic` — 12 services, 29 resources (+1 view), 115 methods
 
 messages (messages, token_counts, batches) · models (models, view
 vw_model_capabilities) · agents (agents, versions) · deployments (deployments,
 deployment_runs) · environments (environments, work_items, work_stats) · files (files) ·
 memory_stores (memory_stores, memories, memory_versions) · sessions (sessions, events,
 resources, threads, thread_events) · skills (skills, versions) · user_profiles
-(user_profiles) · vaults (vaults, credentials) · dreams (dreams).
+(user_profiles, eligibility_lists, google_data_controls) · vaults (vaults, credentials) ·
+dreams (dreams).
+
+Added 2026-12-22 (spec re-pin, see NOTES.md section 10; PENDING CONFIRMATION): two
+resources in the existing `user_profiles` service for the beta-only ops with no GA twin -
+`eligibility_lists` (list/get SELECT, content download EXEC; approved platforms only) and
+`google_data_controls` (get SELECT, update UPDATE). user_profiles itself moved to the GA
+paths (resource/methods/verbs unchanged) and gained `delete` and `create_action_url`.
+The new `/v1/compliance/review` family (Admin API key) is excluded rather than given a
+service.
 
 Added 2026-09-15 (spec refresh, see NOTES.md): the `dreams` service (research-preview
 memory-consolidation jobs, `dreaming-2026-04-21`; list/get SELECT, create INSERT,
@@ -338,11 +350,14 @@ Mapped to the `skip_this_resource` sentinel in the CSV (the provider-utils gener
 primitive for op exclusion) + listed in `factory/exclusions.yaml` under
 `hard_deprecated` so guard 1 balances.
 
-Excluded, documented (136 ops in `factory/exclusions.yaml`): 2 SSE stream endpoints, 10
-tunnels ops (OAuth-only), 10 beta duplicates of GA messages/batches/models, 13 beta
-duplicates of GA files/skills, `/v1/complete`, and the 100 Admin API ops (4 groups:
-served by `anthropic_admin`, WIF OAuth-only, enterprise key, not yet covered). SDK-side
-conveniences (`parse`) are not spec ops.
+Excluded, documented (385 ops in `factory/exclusions.yaml` at the 2026-12-22 pin): 2 SSE
+stream endpoints, 10 tunnels ops (OAuth-only), 10 beta duplicates of GA
+messages/batches/models, 13 beta duplicates of GA files/skills, 6 beta duplicates of GA
+user_profiles, 34 `?bedrock=true` twins of the managed-agents ops, and 310 Admin API ops
+(4 groups: served by `anthropic_admin`, WIF OAuth-only, enterprise key, not yet covered -
+the last includes `/v1/compliance/review`). `/v1/complete` left the spec at the
+2026-12-22 pin, so its `hard_deprecated` group is gone. SDK-side conveniences (`parse`)
+are not spec ops.
 
 ### `anthropic_admin` — 6 services, 11 resources (~24 ops)
 

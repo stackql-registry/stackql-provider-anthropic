@@ -191,6 +191,23 @@ tests:
       equals_rows: 5
       not_contains: ["{{ agent_name }}"]
 
+  # ---- user_profiles (GA since the 2026-12-22 re-pin) -------------------------
+  # The mock rejects the old ?beta=true list path, and the Google data
+  # controls read needs both of its SDK flags on the wire.
+  - name: user_profiles_list_ga
+    description: GA list path, no anthropic-beta header needed
+    file: user_profiles/user_profiles_list.iql
+    expect:
+      equals_rows: 2
+      contains: ["seed-profile-1", "seed-profile-2"]
+
+  - name: google_data_controls_get
+    description: beta read with user-profiles-2026-09-04 and google-managed-data-controls-2026-09-01
+    file: user_profiles/google_data_controls_get.iql
+    expect:
+      equals_rows: 1
+      contains: ["uprof_01", "stackql-mock"]
+
   # ---- dreams (research preview, beta dreaming-2026-04-21) --------------------
   # Same beta-header proof as agents: the mock rejects any dreams request
   # without the dreaming flag.

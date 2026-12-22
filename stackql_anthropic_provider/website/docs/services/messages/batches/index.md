@@ -428,11 +428,11 @@ type
                 schema: "{{ schema }}"
                 type: "{{ type }}"
             service_tier: "{{ service_tier }}"
+            speed: "{{ speed }}"
             stop_sequences:
               - "{{ stop_sequences }}"
             stream: {{ stream }}
             system: "{{ system }}"
-            temperature: {{ temperature }}
             thinking:
               budget_tokens: {{ budget_tokens }}
               display: "{{ display }}"
@@ -443,8 +443,6 @@ type
               name: "{{ name }}"
             tools:
               - "{{ tools }}"
-            top_k: {{ top_k }}
-            top_p: {{ top_p }}
     - name: anthropic-workspace-id
       value: "{{ anthropic-workspace-id }}"
       description: Optional header to select the Workspace for this request. The value is a Workspace ID (for example, \`wrkspc_011CZkZaBF1tNoB5wlCeusgy\`).  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. (example: wrkspc_011CZkZaBF1tNoB5wlCeusgy)

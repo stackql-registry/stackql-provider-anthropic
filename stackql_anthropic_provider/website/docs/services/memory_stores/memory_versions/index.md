@@ -53,7 +53,7 @@ Successful response (OK)
   {
     "name": "memory_id",
     "type": "string",
-    "description": "ID of the memory this version snapshots (a `mem_...` value). Remains valid after the memory is deleted; pass it as `memory_id` to [List memory versions](/en/api/beta/memory_stores/memory_versions/list) to retrieve the memory's retained versions, including the `deleted` row while the lineage is retained."
+    "description": "The ID of the memory that this version belongs to (`mem_...`).<br /><br />The ID stays valid after the memory is deleted. Pass it as `memory_id` to [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) to get the memory's retained versions, including its `deleted` version while the lineage is retained."
   },
   {
     "name": "memory_store_id",
@@ -83,7 +83,7 @@ Successful response (OK)
   {
     "name": "created_by",
     "type": "object",
-    "description": "Who performed this write: one of `session_actor`, `api_actor`, `user_actor`, or `service_account_actor`; `null` when no writer is recorded. Captured at write time and preserved through redaction. A `session_actor` is an agent writing through the store's mounted filesystem at `/mnt/memory/`. The API key that created that session is not recorded on agent writes, so attribution names who made the write, not who is ultimately responsible; look up session provenance via the [Sessions API](/en/api/beta/sessions/retrieve).",
+    "description": "Who made this change to the memory, or `null` if the author wasn't recorded.<br /><br />Redacting the version doesn't change this field. A `session_actor` here is an agent that wrote through the store's mounted filesystem at `/mnt/memory/`. The version doesn't record the API key that created that session. So the author in `created_by` is who made the change, not who is ultimately responsible for it.<br /><br />You can [retrieve the session](https://platform.claude.com/docs/en/api/beta/sessions/retrieve) to learn more about where the change came from.",
     "children": [
       {
         "name": "type",
@@ -125,7 +125,7 @@ Successful response (OK)
   {
     "name": "redacted_at",
     "type": "string (date-time)",
-    "description": "When this version was redacted, in RFC 3339 format, or `null` if it has not been redacted. When set, `content`, `path`, `content_size_bytes`, and `content_sha256` are all `null`. See [Redact a memory version](/en/api/beta/memory_stores/memory_versions/redact)."
+    "description": "When the version was redacted, in RFC 3339, or `null` if it hasn't been.<br /><br />When set, `content`, `path`, `content_size_bytes`, and `content_sha256` are `null`.<br /><br />See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#redact-a-version) to learn more about redaction."
   },
   {
     "name": "redacted_by",
@@ -179,7 +179,7 @@ Successful response (OK)
   {
     "name": "memory_id",
     "type": "string",
-    "description": "ID of the memory this version snapshots (a `mem_...` value). Remains valid after the memory is deleted; pass it as `memory_id` to [List memory versions](/en/api/beta/memory_stores/memory_versions/list) to retrieve the memory's retained versions, including the `deleted` row while the lineage is retained."
+    "description": "The ID of the memory that this version belongs to (`mem_...`).<br /><br />The ID stays valid after the memory is deleted. Pass it as `memory_id` to [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) to get the memory's retained versions, including its `deleted` version while the lineage is retained."
   },
   {
     "name": "memory_store_id",
@@ -209,7 +209,7 @@ Successful response (OK)
   {
     "name": "created_by",
     "type": "object",
-    "description": "Who performed this write: one of `session_actor`, `api_actor`, `user_actor`, or `service_account_actor`; `null` when no writer is recorded. Captured at write time and preserved through redaction. A `session_actor` is an agent writing through the store's mounted filesystem at `/mnt/memory/`. The API key that created that session is not recorded on agent writes, so attribution names who made the write, not who is ultimately responsible; look up session provenance via the [Sessions API](/en/api/beta/sessions/retrieve).",
+    "description": "Who made this change to the memory, or `null` if the author wasn't recorded.<br /><br />Redacting the version doesn't change this field. A `session_actor` here is an agent that wrote through the store's mounted filesystem at `/mnt/memory/`. The version doesn't record the API key that created that session. So the author in `created_by` is who made the change, not who is ultimately responsible for it.<br /><br />You can [retrieve the session](https://platform.claude.com/docs/en/api/beta/sessions/retrieve) to learn more about where the change came from.",
     "children": [
       {
         "name": "type",
@@ -251,7 +251,7 @@ Successful response (OK)
   {
     "name": "redacted_at",
     "type": "string (date-time)",
-    "description": "When this version was redacted, in RFC 3339 format, or `null` if it has not been redacted. When set, `content`, `path`, `content_size_bytes`, and `content_sha256` are all `null`. See [Redact a memory version](/en/api/beta/memory_stores/memory_versions/redact)."
+    "description": "When the version was redacted, in RFC 3339, or `null` if it hasn't been.<br /><br />When set, `content`, `path`, `content_size_bytes`, and `content_sha256` are `null`.<br /><br />See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#redact-a-version) to learn more about redaction."
   },
   {
     "name": "redacted_by",
@@ -379,7 +379,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-memory_id">
     <td><CopyableCode code="memory_id" /></td>
     <td><code>string</code></td>
-    <td>Return only versions of the memory with this ID (`mem_...`).  The filter still works after the memory is deleted. The results then include the version whose `operation` is `deleted`.</td>
+    <td>Return only versions of the memory with this ID (`mem_...`).  The filter still works after the memory is deleted. While that memory's versions are retained, the results include the version whose `operation` is `deleted`.</td>
 </tr>
 <tr id="parameter-operation">
     <td><CopyableCode code="operation" /></td>

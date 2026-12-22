@@ -50,8 +50,8 @@ scrub-docs.mjs    post-docgen: strip auto-injected header params from the docs
                   (`--keep anthropic-workspace-id` re-documents the workspace selector
                   on the anthropic site); double-quote hyphenated/bracketed identifiers
 beta-flags.yaml   per-endpoint anthropic-beta defaults, extracted from the PyPI
-                  `anthropic` package (re-verify on every spec bump; 1.5.0 as of 2026-09)
-exclusions.yaml   the documented 136-op exclusion list in 9 groups (guard 1 contract)
+                  `anthropic` package (re-verify on every spec bump; 2.24.0 as of 2026-12)
+exclusions.yaml   the documented 385-op exclusion list in 10 groups (guard 1 contract)
 spec-snapshot.json  the pin: bundled_spec_sha256 + openapi / paths / operations /
                   configured_endpoints / pinned date (+ the superseded Stainless URL
                   and hash for provenance)

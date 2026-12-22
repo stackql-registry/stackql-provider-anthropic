@@ -45,7 +45,7 @@ The following fields are returned by `SELECT` queries:
   {
     "name": "depth",
     "type": "integer",
-    "description": "Number of work items waiting to be picked up (lag from consumer group)"
+    "description": "Number of work items waiting to be picked up"
   },
   {
     "name": "oldest_queued_at",

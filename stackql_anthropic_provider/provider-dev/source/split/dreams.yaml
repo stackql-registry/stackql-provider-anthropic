@@ -28,95 +28,35 @@ paths:
               schema:
                 $ref: '#/components/schemas/BetaDream'
         '400':
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse400'
         '401':
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse401'
         '403':
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse403'
         '404':
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse404'
         '408':
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse408'
         '409':
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse409'
         '412':
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse412'
         '413':
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse413'
         '429':
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse429'
         '431':
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse431'
         '499':
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse499'
         '500':
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse500'
         '501':
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse501'
         '503':
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse503'
         '504':
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse504'
       x-anthropic-beta-required:
         - dreaming-2026-04-21
       parameters:
@@ -125,7 +65,15 @@ paths:
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: '2023-06-01'
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -133,8 +81,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
             default: dreaming-2026-04-21
+          description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
         - name: anthropic-workspace-id
           in: header
           required: false
@@ -156,17 +105,20 @@ paths:
 
         See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#list-dreams) for how to page through dreams.
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: '2023-06-01'
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -174,8 +126,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
             default: dreaming-2026-04-21
+          description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
         - name: limit
           in: query
           required: false
@@ -242,95 +195,35 @@ paths:
               schema:
                 $ref: '#/components/schemas/BetaListDreamsResponse'
         '400':
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse400'
         '401':
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse401'
         '403':
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse403'
         '404':
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse404'
         '408':
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse408'
         '409':
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse409'
         '412':
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse412'
         '413':
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse413'
         '429':
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse429'
         '431':
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse431'
         '499':
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse499'
         '500':
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse500'
         '501':
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse501'
         '503':
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse503'
         '504':
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse504'
       x-anthropic-beta-required:
         - dreaming-2026-04-21
   /v1/dreams/{dream_id}?beta=true:
@@ -344,17 +237,20 @@ paths:
 
         See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#track-progress) for how to poll a dream and what each status means.
       parameters:
-        - name: x-api-key
-          in: header
-          required: false
-          schema:
-            type: string
         - name: anthropic-version
           in: header
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: '2023-06-01'
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -362,8 +258,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
             default: dreaming-2026-04-21
+          description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
         - name: dream_id
           in: path
           required: true
@@ -390,95 +287,35 @@ paths:
               schema:
                 $ref: '#/components/schemas/BetaDream'
         '400':
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse400'
         '401':
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse401'
         '403':
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse403'
         '404':
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse404'
         '408':
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse408'
         '409':
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse409'
         '412':
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse412'
         '413':
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse413'
         '429':
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse429'
         '431':
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse431'
         '499':
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse499'
         '500':
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse500'
         '501':
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse501'
         '503':
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse503'
         '504':
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse504'
       x-anthropic-beta-required:
         - dreaming-2026-04-21
   /v1/dreams/{dream_id}/cancel?beta=true:
@@ -497,7 +334,15 @@ paths:
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: '2023-06-01'
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -505,8 +350,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
             default: dreaming-2026-04-21
+          description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
         - name: dream_id
           in: path
           required: true
@@ -533,95 +379,35 @@ paths:
               schema:
                 $ref: '#/components/schemas/BetaDream'
         '400':
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse400'
         '401':
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse401'
         '403':
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse403'
         '404':
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse404'
         '408':
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse408'
         '409':
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse409'
         '412':
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse412'
         '413':
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse413'
         '429':
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse429'
         '431':
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse431'
         '499':
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse499'
         '500':
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse500'
         '501':
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse501'
         '503':
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse503'
         '504':
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse504'
       x-anthropic-beta-required:
         - dreaming-2026-04-21
   /v1/dreams/{dream_id}/archive?beta=true:
@@ -640,7 +426,15 @@ paths:
           required: false
           schema:
             type: string
+            description: |-
+              The version of the Claude API you want to use.
+
+              Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
             default: '2023-06-01'
+          description: |-
+            The version of the Claude API you want to use.
+
+            Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning).
         - name: anthropic-beta
           in: header
           required: false
@@ -648,8 +442,9 @@ paths:
             type: array
             x-stainless-param: betas
             x-stainless-extend-default: true
-            description: Optional header to specify the beta version(s) you want to use.
+            description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
             default: dreaming-2026-04-21
+          description: 'This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header.'
         - name: dream_id
           in: path
           required: true
@@ -676,95 +471,35 @@ paths:
               schema:
                 $ref: '#/components/schemas/BetaDream'
         '400':
-          description: Invalid argument - The client specified an invalid argument
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse400'
         '401':
-          description: Unauthenticated - The request does not have valid authentication credentials
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse401'
         '403':
-          description: Permission denied - The caller does not have permission to execute the specified operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse403'
         '404':
-          description: Not found - Some requested entity was not found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse404'
         '408':
-          description: Deadline exceeded - The deadline expired before the operation could complete
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse408'
         '409':
-          description: Custom error status
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse409'
         '412':
-          description: Failed precondition - Operation was rejected because the system is not in required state
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse412'
         '413':
-          description: Out of range - Operation was attempted past the valid range
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse413'
         '429':
-          description: Resource exhausted - Some resource has been exhausted (rate limiting)
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse429'
         '431':
-          description: Request header fields too large - Request metadata was too large
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse431'
         '499':
-          description: Cancelled - The operation was cancelled by the client
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse499'
         '500':
-          description: Internal - Internal server error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse500'
         '501':
-          description: Unimplemented - The operation is not implemented or supported
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse501'
         '503':
-          description: Unavailable - The service is currently unavailable
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse503'
         '504':
-          description: Deadline exceeded - Upstream service did not respond in time
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BetaDreamingErrorResponse'
+          $ref: '#/components/responses/BetaDreamingErrorResponse504'
       x-anthropic-beta-required:
         - dreaming-2026-04-21
 components:
@@ -799,7 +534,7 @@ components:
 
         By default the dream writes its result to a new memory store and doesn't change the input memory store. With `output_behavior` set to `update_existing`, it writes its result into the input memory store instead.
 
-        The Dreams API is in research preview: the request and response shapes are volatile and may change without the deprecation period that applies to generally-available endpoints.
+        The Dreams API is in research preview: the request and response shapes are volatile and may change without the deprecation period that applies to stable endpoints.
 
         See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#how-it-works) for what a dream reads and produces.
       type: object
@@ -863,6 +598,11 @@ components:
         error:
           description: Why the dream failed, or `null` if `status` isn't `failed`.
           nullable: true
+          x-stainless-naming:
+            csharp:
+              model_name: BetaDreamError
+            java:
+              model_name: BetaDreamError
           type: object
           required:
             - type
@@ -874,6 +614,9 @@ components:
 
                 The [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#errors) lists common error codes and when they occur.
               type: string
+              x-stainless-naming:
+                rust:
+                  property_name: error_type
             message:
               description: A human-readable explanation of why the dream failed.
               type: string
@@ -937,24 +680,6 @@ components:
               description: The ID of the memory store for the dream to write its result to (`memstore_...`). It must be the memory store in the `memory_store` entry of `inputs`.
               type: string
               minLength: 1
-    BetaDreamingErrorResponse:
-      type: object
-      required:
-        - type
-        - error
-      properties:
-        type:
-          type: string
-          description: Always "error" for error responses
-          enum:
-            - error
-        error:
-          $ref: '#/components/schemas/BetaDreamingError'
-        request_id:
-          default: null
-          title: Request Id
-          nullable: true
-          type: string
     BetaDreamStatus:
       type: string
       description: |-
@@ -1039,8 +764,6 @@ components:
             The IDs of the sessions whose transcripts the dream reads (`sesn_...`).
 
             Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order.
-
-            The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists all the limits on a dream.
           type: array
           items:
             type: string
@@ -1050,7 +773,7 @@ components:
 
         In the object form, `speed` can only be `standard`.
 
-        The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists the supported models.
+        The [Availability section of the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#feature-availability) lists the supported models.
       type: string
       required:
         - id
@@ -1061,7 +784,7 @@ components:
 
             The ID can be 1 to 256 characters long.
 
-            The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists the supported models.
+            The [Availability section of the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#feature-availability) lists the supported models.
           type: string
           minLength: 1
           maxLength: 256
@@ -1071,10 +794,10 @@ components:
 
             Dreams accept only `standard`.
           nullable: true
-          type: string
           enum:
             - standard
             - fast
+          type: string
     BetaOutputBehavior:
       description: Which memory store a dream writes its result to. Defaults to `create_new` when left out of a create request.
       type: object
@@ -1118,6 +841,11 @@ components:
           type: string
     BetaDreamError:
       description: Failure detail for a Dream whose `status` is `failed`.
+      x-stainless-naming:
+        csharp:
+          model_name: BetaDreamError
+        java:
+          model_name: BetaDreamError
       type: object
       required:
         - type
@@ -1129,6 +857,9 @@ components:
 
             The [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#errors) lists common error codes and when they occur.
           type: string
+          x-stainless-naming:
+            rust:
+              property_name: error_type
         message:
           description: A human-readable explanation of why the dream failed.
           type: string
@@ -1150,11 +881,10 @@ components:
           description: How fast the model generates output for the dream. Always `standard`.
           x-anthropic-beta-required:
             - managed-agents-2026-04-01
-            - fast-mode-2026-02-01
-          type: string
           enum:
             - standard
             - fast
+          type: string
     BetaDreamUsage:
       description: |-
         The tokens that a dream has used so far.
@@ -1185,40 +915,24 @@ components:
           description: The dream's input tokens that were written to the prompt cache, for both the 5-minute and 1-hour cache durations.
           type: integer
           format: int32
-    BetaDreamingError:
-      discriminator:
-        propertyName: type
-        mapping:
-          invalid_request_error: '#/components/schemas/BetaInvalidRequestError'
-          authentication_error: '#/components/schemas/BetaAuthenticationError'
-          billing_error: '#/components/schemas/BetaBillingError'
-          permission_error: '#/components/schemas/BetaPermissionError'
-          not_found_error: '#/components/schemas/BetaNotFoundError'
-          rate_limit_error: '#/components/schemas/BetaRateLimitError'
-          timeout_error: '#/components/schemas/BetaGatewayTimeoutError'
-          api_error: '#/components/schemas/BetaAPIError'
-          overloaded_error: '#/components/schemas/BetaOverloadedError'
-          conflict_error: '#/components/schemas/BetaTargetStoreHeldError'
-      properties:
-        message:
-          default: Invalid request
-          title: Message
-          type: string
-        type:
-          default: invalid_request_error
-          title: Type
-          type: string
-          enum:
-            - invalid_request_error
-      required:
-        - message
-        - type
-      title: InvalidRequestError
+    BetaDreamingErrorResponse:
       type: object
-      description: |-
-        Returned with status 409 when a request to create a dream sets `output_behavior` to `update_existing` and another dream that writes into the same memory store hasn't fully stopped.
-
-        The other dream is `pending` or `running`, or it has just stopped and is still finishing its last writes. `message` gives the ID of the other dream when the server can identify it. If that dream has already reached `completed`, `failed`, or `canceled`, retry after a short wait. Otherwise, wait for the other dream to end or cancel it, then retry. The response sets the `x-should-retry` header to `false`.
+      required:
+        - type
+        - error
+      properties:
+        type:
+          type: string
+          description: Always "error" for error responses
+          enum:
+            - error
+        error:
+          $ref: '#/components/schemas/BetaDreamingError'
+        request_id:
+          default: null
+          title: Request Id
+          nullable: true
+          type: string
     BetaDreamMemoryStoreInput:
       description: |-
         The memory store that a dream reads, given as an entry in `inputs`.
@@ -1256,8 +970,6 @@ components:
             The IDs of the sessions whose transcripts the dream reads (`sesn_...`).
 
             Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order.
-
-            The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists all the limits on a dream.
           type: array
           items:
             type: string
@@ -1273,7 +985,7 @@ components:
 
             The ID can be 1 to 256 characters long.
 
-            The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists the supported models.
+            The [Availability section of the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#feature-availability) lists the supported models.
           type: string
           minLength: 1
           maxLength: 256
@@ -1283,10 +995,10 @@ components:
 
             Dreams accept only `standard`.
           nullable: true
-          type: string
           enum:
             - standard
             - fast
+          type: string
     BetaOutputBehaviorCreateNew:
       description: |-
         Write the result to a new memory store that starts as a copy of the input memory store. This is the default.
@@ -1336,19 +1048,38 @@ components:
             With `output_behavior` set to `create_new`, this is a new memory store. With `update_existing`, it is the input memory store.
           type: string
     BetaSpeed:
-      type: string
-      description: Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Not all models support `fast`; invalid combinations are rejected at create time.
       enum:
         - standard
         - fast
-    BetaInvalidRequestError:
+      type: string
+    BetaDreamingError:
+      x-stainless-naming:
+        csharp:
+          model_name: BetaDreamingError
+        java:
+          model_name: BetaDreamingError
+      discriminator:
+        propertyName: type
+        mapping:
+          invalid_request_error: '#/components/schemas/BetaInvalidRequestError'
+          authentication_error: '#/components/schemas/BetaAuthenticationError'
+          billing_error: '#/components/schemas/BetaBillingError'
+          permission_error: '#/components/schemas/BetaPermissionError'
+          not_found_error: '#/components/schemas/BetaNotFoundError'
+          rate_limit_error: '#/components/schemas/BetaRateLimitError'
+          timeout_error: '#/components/schemas/BetaGatewayTimeoutError'
+          api_error: '#/components/schemas/BetaAPIError'
+          overloaded_error: '#/components/schemas/BetaOverloadedError'
+          conflict_error: '#/components/schemas/BetaTargetStoreHeldError'
       properties:
         message:
           default: Invalid request
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: invalid_request_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1358,14 +1089,44 @@ components:
         - type
       title: InvalidRequestError
       type: object
+      description: |-
+        Returned with status 409 when a request to create a dream sets `output_behavior` to `update_existing` and another dream that writes into the same memory store hasn't fully stopped.
+
+        The other dream is `pending` or `running`, or it has just stopped and is still finishing its last writes. `message` gives the ID of the other dream when the server can identify it. If that dream has already reached `completed`, `failed`, or `canceled`, retry after a short wait. Otherwise, wait for the other dream to end or cancel it, then retry. The response sets the `x-should-retry` header to `false`.
+    BetaInvalidRequestError:
+      properties:
+        message:
+          default: Invalid request
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
+          title: Message
+          type: string
+        type:
+          default: invalid_request_error
+          description: The broad category of the error.
+          title: Type
+          type: string
+          enum:
+            - invalid_request_error
+      required:
+        - message
+        - type
+      title: InvalidRequestError
+      type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaInvalidRequestError
+        java:
+          model_name: BetaInvalidRequestError
     BetaAuthenticationError:
       properties:
         message:
           default: Authentication error
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: authentication_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1375,14 +1136,21 @@ components:
         - type
       title: AuthenticationError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaAuthenticationError
+        java:
+          model_name: BetaAuthenticationError
     BetaBillingError:
       properties:
         message:
           default: Billing error
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: billing_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1392,14 +1160,21 @@ components:
         - type
       title: BillingError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaBillingError
+        java:
+          model_name: BetaBillingError
     BetaPermissionError:
       properties:
         message:
           default: Permission denied
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: permission_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1409,14 +1184,21 @@ components:
         - type
       title: PermissionError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaPermissionError
+        java:
+          model_name: BetaPermissionError
     BetaNotFoundError:
       properties:
         message:
           default: Not found
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: not_found_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1426,14 +1208,21 @@ components:
         - type
       title: NotFoundError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaNotFoundError
+        java:
+          model_name: BetaNotFoundError
     BetaRateLimitError:
       properties:
         message:
           default: Rate limited
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: rate_limit_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1443,14 +1232,21 @@ components:
         - type
       title: RateLimitError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaRateLimitError
+        java:
+          model_name: BetaRateLimitError
     BetaGatewayTimeoutError:
       properties:
         message:
           default: Request timeout
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: timeout_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1460,14 +1256,21 @@ components:
         - type
       title: GatewayTimeoutError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaGatewayTimeoutError
+        java:
+          model_name: BetaGatewayTimeoutError
     BetaAPIError:
       properties:
         message:
           default: Internal server error
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: api_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1477,14 +1280,21 @@ components:
         - type
       title: APIError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaAPIError
+        java:
+          model_name: BetaAPIError
     BetaOverloadedError:
       properties:
         message:
           default: Overloaded
+          description: A human-readable explanation of the error. Its wording can change, so don't match on it.
           title: Message
           type: string
         type:
           default: overloaded_error
+          description: The broad category of the error.
           title: Type
           type: string
           enum:
@@ -1494,11 +1304,21 @@ components:
         - type
       title: OverloadedError
       type: object
+      x-stainless-naming:
+        csharp:
+          model_name: BetaOverloadedError
+        java:
+          model_name: BetaOverloadedError
     BetaTargetStoreHeldError:
       description: |-
         Returned with status 409 when a request to create a dream sets `output_behavior` to `update_existing` and another dream that writes into the same memory store hasn't fully stopped.
 
         The other dream is `pending` or `running`, or it has just stopped and is still finishing its last writes. `message` gives the ID of the other dream when the server can identify it. If that dream has already reached `completed`, `failed`, or `canceled`, retry after a short wait. Otherwise, wait for the other dream to end or cancel it, then retry. The response sets the `x-should-retry` header to `false`.
+      x-stainless-naming:
+        csharp:
+          model_name: BetaTargetStoreHeldError
+        java:
+          model_name: BetaTargetStoreHeldError
       type: object
       required:
         - type
@@ -1508,7 +1328,97 @@ components:
           enum:
             - conflict_error
         message:
-          description: A human-readable explanation of why the memory store can't be used yet, with the ID of the dream that is using it when the server can identify it.
           type: string
+  responses:
+    BetaDreamingErrorResponse400:
+      description: Invalid argument - The client specified an invalid argument
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse401:
+      description: Unauthenticated - The request does not have valid authentication credentials
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse403:
+      description: Permission denied - The caller does not have permission to execute the specified operation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse404:
+      description: Not found - Some requested entity was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse408:
+      description: Deadline exceeded - The deadline expired before the operation could complete
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse409:
+      description: Custom error status
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse412:
+      description: Failed precondition - Operation was rejected because the system is not in required state
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse413:
+      description: Out of range - Operation was attempted past the valid range
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse429:
+      description: Resource exhausted - Some resource has been exhausted (rate limiting)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse431:
+      description: Request header fields too large - Request metadata was too large
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse499:
+      description: Cancelled - The operation was cancelled by the client
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse500:
+      description: Internal - Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse501:
+      description: Unimplemented - The operation is not implemented or supported
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse503:
+      description: Unavailable - The service is currently unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
+    BetaDreamingErrorResponse504:
+      description: Deadline exceeded - Upstream service did not respond in time
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BetaDreamingErrorResponse'
 servers:
   - url: https://api.anthropic.com

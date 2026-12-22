@@ -105,7 +105,7 @@ Successful response (OK)
       {
         "name": "session_ids",
         "type": "array",
-        "description": "The IDs of the sessions whose transcripts the dream reads (`sesn_...`).<br /><br />Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order.<br /><br />The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists all the limits on a dream."
+        "description": "The IDs of the sessions whose transcripts the dream reads (`sesn_...`).<br /><br />Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order."
       }
     ]
   },
@@ -269,7 +269,7 @@ Successful response (OK)
       {
         "name": "session_ids",
         "type": "array",
-        "description": "The IDs of the sessions whose transcripts the dream reads (`sesn_...`).<br /><br />Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order.<br /><br />The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists all the limits on a dream."
+        "description": "The IDs of the sessions whose transcripts the dream reads (`sesn_...`).<br /><br />Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order."
       }
     ]
   },
@@ -598,7 +598,7 @@ usage
       description: |
         The model that runs a dream, given as a model ID or as an object with \`id\` and \`speed\`.
         In the object form, \`speed\` can only be \`standard\`.
-        The [limits table in the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#limits) lists the supported models.
+        The [Availability section of the Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#feature-availability) lists the supported models.
     - name: instructions
       value: "{{ instructions }}"
       description: |

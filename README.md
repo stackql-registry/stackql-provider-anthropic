@@ -39,11 +39,12 @@ WHERE starting_at = '2026-09-01T00:00:00Z' AND "group_by[]" = 'model';
 
 ## Surface
 
-- `anthropic`: 12 services / 27 resources (+1 view) / 108 methods - generated from the
+- `anthropic`: 12 services / 29 resources (+1 view) / 115 methods - generated from the
   OpenAPI spec bundled in `anthropics/anthropic-sdk-python` (`scripts/mock-spec.json.gz`,
-  244 operations); 100% spec coverage minus a documented 136-op exclusion list (SSE
-  streams, OAuth-only tunnels, beta twins of GA ops, the hard-deprecated `/v1/complete`,
-  and the Admin API ops the spec now carries), enforced by CI.
+  500 operations at the 2026-12-22 pin); 100% spec coverage minus a documented 385-op
+  exclusion list (SSE streams, OAuth-only tunnels, beta twins of GA ops, the
+  `?bedrock=true` twins of the managed-agents ops, and the Admin API ops the spec now
+  carries), enforced by CI.
 - `anthropic_admin`: 6 services / 11 resources / 27 methods - hand-authored from the
   canonical platform docs (the Admin API has no SDK client surface; the spec's admin ops
   are excluded from `anthropic` and reserved for this provider).

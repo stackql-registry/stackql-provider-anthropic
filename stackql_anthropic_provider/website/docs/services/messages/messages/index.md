@@ -216,7 +216,7 @@ Message object.
   {
     "name": "model",
     "type": "string",
-    "description": "The model that will complete your prompt.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+    "description": "The model that will complete your prompt.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
   },
   {
     "name": "role",
@@ -248,7 +248,7 @@ Message object.
   {
     "name": "stop_reason",
     "type": "string",
-    "description": "The reason that we stopped.<br /><br />This may be one the following values:<br />* `\"end_turn\"`: the model reached a natural stopping point<br />* `\"max_tokens\"`: we exceeded the requested `max_tokens` or the model's maximum<br />* `\"stop_sequence\"`: one of your provided custom `stop_sequences` was generated<br />* `\"tool_use\"`: the model invoked one or more tools<br />* `\"pause_turn\"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.<br />* `\"refusal\"`: when streaming classifiers intervene to handle potential policy violations<br />* `\"model_context_window_exceeded\"`: we exceeded the model's context window<br /><br />In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise. (end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal, model_context_window_exceeded)"
+    "description": "The reason the response stopped.<br /><br />Possible values:<br />* `\"end_turn\"`: The model reached a natural stopping point.<br />* `\"max_tokens\"`: The response reached your `max_tokens` limit or the model's maximum.<br />* `\"stop_sequence\"`: The model generated one of your `stop_sequences`.<br />* `\"tool_use\"`: The model called one or more tools.<br />* `\"pause_turn\"`: The API paused a long-running turn. To continue, send the response back as-is in another request.<br />* `\"refusal\"`: Streaming classifiers intervened to handle a possible policy violation.<br />* `\"model_context_window_exceeded\"`: The model reached its context window limit.<br />* `\"schema_enforcement_failed\"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.<br /><br />This value is null only in the `message_start` event of a streaming response. (end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal, model_context_window_exceeded, schema_enforcement_failed)"
   },
   {
     "name": "stop_sequence",
@@ -315,7 +315,7 @@ Message object.
           {
             "name": "thinking_tokens",
             "type": "integer",
-            "description": "Number of output tokens the model generated as internal reasoning, including<br />the thinking-block delimiter tokens.<br /><br />Reflects the raw reasoning the model produced, not the (possibly shorter)<br />summarized thinking text returned in the response body. Computed by<br />re-tokenizing the raw reasoning text, so it may differ from the model's exact<br />generation count by a small number of tokens. Always ≤ `output_tokens`;<br />`output_tokens - thinking_tokens` approximates the non-reasoning output."
+            "description": "Number of output tokens the model generated as internal reasoning, including<br />the thinking-block delimiter tokens.<br /><br />Reflects the raw reasoning the model produced, not the (possibly shorter)<br />summarized thinking text returned in the response body. It may differ from the model's exact<br />generation count by a small number of tokens. Always ≤ `output_tokens`;<br />`output_tokens - thinking_tokens` approximates the non-reasoning output."
           }
         ]
       },
@@ -340,6 +340,11 @@ Message object.
         "name": "service_tier",
         "type": "string",
         "description": "If the request used the priority, standard, or batch tier. (standard, priority, batch)"
+      },
+      {
+        "name": "speed",
+        "type": "string",
+        "description": "The inference speed mode used for this request. (standard, fast)"
       }
     ]
   }
@@ -366,7 +371,7 @@ The following methods are available for this resource:
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-model"><code>model</code></a>, <a href="#parameter-messages"><code>messages</code></a>, <a href="#parameter-max_tokens"><code>max_tokens</code></a></td>
-    <td><a href="#parameter-cache_control"><code>cache_control</code></a>, <a href="#parameter-container"><code>container</code></a>, <a href="#parameter-diagnostics"><code>diagnostics</code></a>, <a href="#parameter-inference_geo"><code>inference_geo</code></a>, <a href="#parameter-metadata"><code>metadata</code></a>, <a href="#parameter-output_config"><code>output_config</code></a>, <a href="#parameter-service_tier"><code>service_tier</code></a>, <a href="#parameter-stop_sequences"><code>stop_sequences</code></a>, <a href="#parameter-system"><code>system</code></a>, <a href="#parameter-temperature"><code>temperature</code></a>, <a href="#parameter-thinking"><code>thinking</code></a>, <a href="#parameter-tool_choice"><code>tool_choice</code></a>, <a href="#parameter-tools"><code>tools</code></a>, <a href="#parameter-top_k"><code>top_k</code></a>, <a href="#parameter-top_p"><code>top_p</code></a>, <a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
+    <td><a href="#parameter-cache_control"><code>cache_control</code></a>, <a href="#parameter-container"><code>container</code></a>, <a href="#parameter-diagnostics"><code>diagnostics</code></a>, <a href="#parameter-inference_geo"><code>inference_geo</code></a>, <a href="#parameter-metadata"><code>metadata</code></a>, <a href="#parameter-output_config"><code>output_config</code></a>, <a href="#parameter-service_tier"><code>service_tier</code></a>, <a href="#parameter-speed"><code>speed</code></a>, <a href="#parameter-stop_sequences"><code>stop_sequences</code></a>, <a href="#parameter-system"><code>system</code></a>, <a href="#parameter-thinking"><code>thinking</code></a>, <a href="#parameter-tool_choice"><code>tool_choice</code></a>, <a href="#parameter-tools"><code>tools</code></a>, <a href="#parameter-anthropic-workspace-id"><code>anthropic-workspace-id</code></a></td>
     <td>Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.<br /><br />The Messages API can be used for either single queries or stateless multi-turn conversations.<br /><br />Learn more about the Messages API in our [user guide](https://platform.claude.com/docs/en/get-started)</td>
 </tr>
 </tbody>
@@ -440,6 +445,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Determines whether to use priority capacity (if available) or standard capacity for this request.</td>
 </tr>
+<tr id="parameter-speed">
+    <td><CopyableCode code="speed" /></td>
+    <td><code>string</code></td>
+    <td>The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.</td>
+</tr>
 <tr id="parameter-stop_sequences">
     <td><CopyableCode code="stop_sequences" /></td>
     <td><code>array</code></td>
@@ -450,15 +460,10 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>System prompt.</td>
 </tr>
-<tr id="parameter-temperature">
-    <td><CopyableCode code="temperature" /></td>
-    <td><code>number</code></td>
-    <td>Amount of randomness injected into the response.</td>
-</tr>
 <tr id="parameter-thinking">
     <td><CopyableCode code="thinking" /></td>
     <td><code>object</code></td>
-    <td>Configuration for enabling Claude's extended thinking.</td>
+    <td>Configuration for Claude's thinking.</td>
 </tr>
 <tr id="parameter-tool_choice">
     <td><CopyableCode code="tool_choice" /></td>
@@ -469,16 +474,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="tools" /></td>
     <td><code>array</code></td>
     <td>Definitions of tools that the model may use.</td>
-</tr>
-<tr id="parameter-top_k">
-    <td><CopyableCode code="top_k" /></td>
-    <td><code>integer</code></td>
-    <td>Only sample from the top K options for each subsequent token.</td>
-</tr>
-<tr id="parameter-top_p">
-    <td><CopyableCode code="top_p" /></td>
-    <td><code>number</code></td>
-    <td>Use nucleus sampling.</td>
 </tr>
 </tbody>
 </table>
@@ -529,14 +524,12 @@ AND inference_geo = '{{ inference_geo }}'
 AND metadata = '{{ metadata }}'
 AND output_config = '{{ output_config }}'
 AND service_tier = '{{ service_tier }}'
+AND speed = '{{ speed }}'
 AND stop_sequences = '{{ stop_sequences }}'
 AND system = '{{ system }}'
-AND temperature = '{{ temperature }}'
 AND thinking = '{{ thinking }}'
 AND tool_choice = '{{ tool_choice }}'
 AND tools = '{{ tools }}'
-AND top_k = '{{ top_k }}'
-AND top_p = '{{ top_p }}'
 ;
 ```
 </TabItem>

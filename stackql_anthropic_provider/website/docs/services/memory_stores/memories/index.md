@@ -48,7 +48,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read, update, or delete the memory."
+    "description": "The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.<br /><br />To retrieve, update, or delete the memory, pass this ID."
   },
   {
     "name": "memory_store_id",
@@ -58,12 +58,12 @@ Successful response (OK)
   {
     "name": "memory_version_id",
     "type": "string",
-    "description": "ID of the `memory_version` representing this memory's current content (a `memver_...` value). This is the authoritative head pointer; `memory_version` objects do not carry an `is_latest` flag, so compare against this field instead. Enumerate the history via [List memory versions](/en/api/beta/memory_stores/memory_versions/list)."
+    "description": "The ID of the memory version that holds the memory's current content (`memver_...`).<br /><br />Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.<br /><br />See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions."
   },
   {
     "name": "content",
     "type": "string",
-    "description": "The memory's UTF-8 text content. Populated when `view=full`; `null` when `view=basic`. Maximum 100 kB (102,400 bytes)."
+    "description": "The memory's UTF-8 text content, or `null` when the response uses `view=basic`.<br /><br />The maximum size is 100 kB (102,400 bytes)."
   },
   {
     "name": "content_sha256",
@@ -73,7 +73,7 @@ Successful response (OK)
   {
     "name": "content_size_bytes",
     "type": "integer (int32)",
-    "description": "Size of `content` in bytes (the UTF-8 plaintext length). Always populated, regardless of `view`."
+    "description": "The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`."
   },
   {
     "name": "created_at",
@@ -93,7 +93,7 @@ Successful response (OK)
   {
     "name": "updated_at",
     "type": "string (date-time)",
-    "description": "When this memory was last modified, in RFC 3339 format. Use this as a cheap freshness signal; for who made the change, look up the head version's `created_by` via [List memory versions](/en/api/beta/memory_stores/memory_versions/list)."
+    "description": "When the memory was last changed, in RFC 3339.<br /><br />To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references."
   }
 ]} />
 </TabItem>
@@ -105,7 +105,7 @@ Successful response (OK)
   {
     "name": "id",
     "type": "string",
-    "description": "Unique identifier for this memory (a `mem_...` value). Stable across renames; use this ID, not the path, to read, update, or delete the memory."
+    "description": "The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.<br /><br />To retrieve, update, or delete the memory, pass this ID."
   },
   {
     "name": "memory_store_id",
@@ -115,12 +115,12 @@ Successful response (OK)
   {
     "name": "memory_version_id",
     "type": "string",
-    "description": "ID of the `memory_version` representing this memory's current content (a `memver_...` value). This is the authoritative head pointer; `memory_version` objects do not carry an `is_latest` flag, so compare against this field instead. Enumerate the history via [List memory versions](/en/api/beta/memory_stores/memory_versions/list)."
+    "description": "The ID of the memory version that holds the memory's current content (`memver_...`).<br /><br />Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.<br /><br />See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions."
   },
   {
     "name": "content",
     "type": "string",
-    "description": "The memory's UTF-8 text content. Populated when `view=full`; `null` when `view=basic`. Maximum 100 kB (102,400 bytes)."
+    "description": "The memory's UTF-8 text content, or `null` when the response uses `view=basic`.<br /><br />The maximum size is 100 kB (102,400 bytes)."
   },
   {
     "name": "content_sha256",
@@ -130,7 +130,7 @@ Successful response (OK)
   {
     "name": "content_size_bytes",
     "type": "integer (int32)",
-    "description": "Size of `content` in bytes (the UTF-8 plaintext length). Always populated, regardless of `view`."
+    "description": "The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`."
   },
   {
     "name": "created_at",
@@ -150,7 +150,7 @@ Successful response (OK)
   {
     "name": "updated_at",
     "type": "string (date-time)",
-    "description": "When this memory was last modified, in RFC 3339 format. Use this as a cheap freshness signal; for who made the change, look up the head version's `created_by` via [List memory versions](/en/api/beta/memory_stores/memory_versions/list)."
+    "description": "When the memory was last changed, in RFC 3339.<br /><br />To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references."
   }
 ]} />
 </TabItem>
@@ -240,7 +240,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-depth">
     <td><CopyableCode code="depth" /></td>
     <td><code>integer (int32)</code></td>
-    <td>`0` (or omitted) returns all descendants below `path_prefix` (recursive). `1` returns immediate children only; deeper entries roll up as `memory_prefix` items. `depth=1` behaves like `ls`; omitting `depth` behaves like `find`.</td>
+    <td>How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.  Pass `1` to list only the direct children. Deeper memories are then grouped into `memory_prefix` items.</td>
 </tr>
 <tr id="parameter-expected_content_sha256">
     <td><CopyableCode code="expected_content_sha256" /></td>
@@ -250,7 +250,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-path_prefix">
     <td><CopyableCode code="path_prefix" /></td>
     <td><code>string</code></td>
-    <td>Optional path prefix filter. Must end with `/` (segment-aligned), e.g., `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.</td>
+    <td>Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.  Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.</td>
 </tr>
 <tr id="parameter-view">
     <td><CopyableCode code="view" /></td>
@@ -373,11 +373,13 @@ updated_at
     - name: path
       value: "{{ path }}"
       description: |
-        Hierarchical path for the new memory, e.g. \`/projects/foo/notes.md\`. Must start with \`/\`, contain at least one non-empty segment, and be at most 1,024 bytes. Must not contain empty segments, \`.\` or \`..\` segments, control or format characters, or the Unicode line and paragraph separators (U+2028, U+2029), and must be NFC-normalized. Paths are case-sensitive.
+        The path of the new memory, such as \`/projects/foo/notes.md\`. Paths are case-sensitive.
+        A path starts with \`/\` and has 1 to 20 segments. A segment can't be empty and can't be \`.\` or \`..\`. A path can't contain control characters, format characters, or the line and paragraph separators U+2028 and U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long.
     - name: content
       value: "{{ content }}"
       description: |
-        UTF-8 text content for the new memory. Maximum 100 kB (102,400 bytes). Required; pass \`""\` explicitly to create an empty memory.
+        The UTF-8 text content of the new memory. Pass \`""\` to create an empty memory.
+        The maximum size is 100 kB (102,400 bytes).
     - name: view
       value: "{{ view }}"
     - name: anthropic-workspace-id

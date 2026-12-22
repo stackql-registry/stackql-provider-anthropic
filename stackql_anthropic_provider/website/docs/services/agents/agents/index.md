@@ -71,6 +71,23 @@ Successful response (OK)
     "description": ""
   },
   {
+    "name": "execution_identity",
+    "type": "object",
+    "description": "Execution principal for runs of this agent. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+    "children": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": " (aws_role)"
+      },
+      {
+        "name": "role_arn",
+        "type": "string",
+        "description": "The IAM role's ARN."
+      }
+    ]
+  },
+  {
     "name": "mcp_servers",
     "type": "array",
     "description": "",
@@ -105,7 +122,7 @@ Successful response (OK)
       {
         "name": "id",
         "type": "string",
-        "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+        "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
       },
       {
         "name": "speed",
@@ -160,6 +177,115 @@ Successful response (OK)
             "name": "version",
             "type": "integer (int32)",
             "description": ""
+          },
+          {
+            "name": "model",
+            "type": "string",
+            "description": "The advisor model id."
+          }
+        ]
+      },
+      {
+        "name": "workflows",
+        "type": "object",
+        "description": "Whether the agent can start workflow runs.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (enabled)"
+          },
+          {
+            "name": "inline_agents",
+            "type": "object",
+            "description": "Whether a run's plan can define inline agents, which are not saved.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              }
+            ]
+          },
+          {
+            "name": "predefined_agents",
+            "type": "array",
+            "description": "Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (agent)"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "description": ""
+              },
+              {
+                "name": "version",
+                "type": "integer (int32)",
+                "description": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "subagents",
+        "type": "object",
+        "description": "Whether the agent can spawn session threads.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (enabled)"
+          },
+          {
+            "name": "inline_agents",
+            "type": "object",
+            "description": "Whether the agent can define inline agents, which are not saved, when it spawns session threads.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              }
+            ]
+          },
+          {
+            "name": "predefined_agents",
+            "type": "array",
+            "description": "Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (agent)"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "description": ""
+              },
+              {
+                "name": "version",
+                "type": "integer (int32)",
+                "description": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "advisor",
+        "type": "object",
+        "description": "Whether the session's primary thread can consult an advisor model.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (enabled)"
           },
           {
             "name": "model",
@@ -279,6 +405,28 @@ Successful response (OK)
             "description": ""
           },
           {
+            "name": "url_sources",
+            "type": "object",
+            "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.",
+            "children": [
+              {
+                "name": "user_input",
+                "type": "object",
+                "description": "Whether URLs in the text of user messages may be fetched. Null when not set, which allows them."
+              },
+              {
+                "name": "client_tool_results",
+                "type": "object",
+                "description": "Which custom tools' results contribute URLs that may be fetched. Null when not set, which allows every custom tool's results."
+              },
+              {
+                "name": "server_tool_results",
+                "type": "object",
+                "description": "Which of the web_search and web_fetch tools' results contribute URLs that may be fetched. Null when not set, which allows both."
+              }
+            ]
+          },
+          {
             "name": "user_location",
             "type": "object",
             "description": "Approximate user location for search result localization.",
@@ -346,6 +494,18 @@ Successful response (OK)
             "name": "type",
             "type": "string",
             "description": " (object)"
+          }
+        ]
+      },
+      {
+        "name": "permission_policy",
+        "type": "object",
+        "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (always_allow)"
           }
         ]
       }
@@ -399,6 +559,23 @@ Successful response (OK)
     "description": ""
   },
   {
+    "name": "execution_identity",
+    "type": "object",
+    "description": "Execution principal for runs of this agent. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+    "children": [
+      {
+        "name": "type",
+        "type": "string",
+        "description": " (aws_role)"
+      },
+      {
+        "name": "role_arn",
+        "type": "string",
+        "description": "The IAM role's ARN."
+      }
+    ]
+  },
+  {
     "name": "mcp_servers",
     "type": "array",
     "description": "",
@@ -433,7 +610,7 @@ Successful response (OK)
       {
         "name": "id",
         "type": "string",
-        "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+        "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
       },
       {
         "name": "speed",
@@ -488,6 +665,115 @@ Successful response (OK)
             "name": "version",
             "type": "integer (int32)",
             "description": ""
+          },
+          {
+            "name": "model",
+            "type": "string",
+            "description": "The advisor model id."
+          }
+        ]
+      },
+      {
+        "name": "workflows",
+        "type": "object",
+        "description": "Whether the agent can start workflow runs.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (enabled)"
+          },
+          {
+            "name": "inline_agents",
+            "type": "object",
+            "description": "Whether a run's plan can define inline agents, which are not saved.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              }
+            ]
+          },
+          {
+            "name": "predefined_agents",
+            "type": "array",
+            "description": "Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (agent)"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "description": ""
+              },
+              {
+                "name": "version",
+                "type": "integer (int32)",
+                "description": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "subagents",
+        "type": "object",
+        "description": "Whether the agent can spawn session threads.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (enabled)"
+          },
+          {
+            "name": "inline_agents",
+            "type": "object",
+            "description": "Whether the agent can define inline agents, which are not saved, when it spawns session threads.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              }
+            ]
+          },
+          {
+            "name": "predefined_agents",
+            "type": "array",
+            "description": "Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (agent)"
+              },
+              {
+                "name": "id",
+                "type": "string",
+                "description": ""
+              },
+              {
+                "name": "version",
+                "type": "integer (int32)",
+                "description": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "advisor",
+        "type": "object",
+        "description": "Whether the session's primary thread can consult an advisor model.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (enabled)"
           },
           {
             "name": "model",
@@ -607,6 +893,28 @@ Successful response (OK)
             "description": ""
           },
           {
+            "name": "url_sources",
+            "type": "object",
+            "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.",
+            "children": [
+              {
+                "name": "user_input",
+                "type": "object",
+                "description": "Whether URLs in the text of user messages may be fetched. Null when not set, which allows them."
+              },
+              {
+                "name": "client_tool_results",
+                "type": "object",
+                "description": "Which custom tools' results contribute URLs that may be fetched. Null when not set, which allows every custom tool's results."
+              },
+              {
+                "name": "server_tool_results",
+                "type": "object",
+                "description": "Which of the web_search and web_fetch tools' results contribute URLs that may be fetched. Null when not set, which allows both."
+              }
+            ]
+          },
+          {
             "name": "user_location",
             "type": "object",
             "description": "Approximate user location for search result localization.",
@@ -674,6 +982,18 @@ Successful response (OK)
             "name": "type",
             "type": "string",
             "description": " (object)"
+          }
+        ]
+      },
+      {
+        "name": "permission_policy",
+        "type": "object",
+        "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (always_allow)"
           }
         ]
       }
@@ -817,6 +1137,7 @@ name,
 archived_at,
 created_at,
 description,
+execution_identity,
 mcp_servers,
 metadata,
 model,
@@ -845,6 +1166,7 @@ name,
 archived_at,
 created_at,
 description,
+execution_identity,
 mcp_servers,
 metadata,
 model,
@@ -890,6 +1212,7 @@ mcp_servers,
 skills,
 metadata,
 multiagent,
+execution_identity,
 "anthropic-workspace-id"
 )
 SELECT 
@@ -902,6 +1225,7 @@ SELECT
 '{{ skills }}',
 '{{ metadata }}',
 '{{ multiagent }}',
+'{{ execution_identity }}',
 '{{ anthropic-workspace-id }}'
 RETURNING
 id,
@@ -909,6 +1233,7 @@ name,
 archived_at,
 created_at,
 description,
+execution_identity,
 mcp_servers,
 metadata,
 model,
@@ -934,8 +1259,8 @@ version
     - name: model
       value: "{{ model }}"
       description: |
-        Model identifier. Accepts the [model string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison), e.g. \`claude-opus-5\`, or a \`model_config\` object for additional configuration control
-      valid_values: ['claude-sonnet-5-5']
+        Model identifier. Accepts the [model string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison), e.g. \`claude-opus-5-5\`, or a \`model_config\` object for additional configuration control
+      valid_values: ['claude-opus-5-6']
     - name: description
       value: "{{ description }}"
       description: |
@@ -946,7 +1271,7 @@ version
         System prompt for the agent.
     - name: tools
       description: |
-        Tool configurations available to the agent. Maximum of 128 tools across all toolsets allowed.
+        Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed.
       value:
         - type: "{{ type }}"
           default_config:
@@ -961,6 +1286,8 @@ version
             properties: "{{ properties }}"
             required:
               - "{{ required }}"
+            type: "{{ type }}"
+          permission_policy:
             type: "{{ type }}"
     - name: mcp_servers
       description: |
@@ -982,11 +1309,32 @@ version
         Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
     - name: multiagent
       description: |
-        Multiagent orchestration configuration. Currently supports the \`coordinator\` topology with a roster of 1-20 agents.
+        Multiagent orchestration configuration.
       value:
         type: "{{ type }}"
         agents:
           - "{{ agents }}"
+        workflows:
+          type: "{{ type }}"
+          inline_agents:
+            type: "{{ type }}"
+          predefined_agents:
+            - "{{ predefined_agents }}"
+        subagents:
+          type: "{{ type }}"
+          inline_agents:
+            type: "{{ type }}"
+          predefined_agents:
+            - "{{ predefined_agents }}"
+        advisor:
+          type: "{{ type }}"
+          model: "{{ model }}"
+    - name: execution_identity
+      description: |
+        Execution principal for runs of this agent. Omitting it, sending null, or sending \`{"type": "service_account"}\` stores the default.
+      value:
+        type: "{{ type }}"
+        role_arn: "{{ role_arn }}"
     - name: anthropic-workspace-id
       value: "{{ anthropic-workspace-id }}"
       description: Optional header to select the Workspace for this request. The value is a Workspace ID (for example, \`wrkspc_011CZkZaBF1tNoB5wlCeusgy\`).  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. (example: wrkspc_011CZkZaBF1tNoB5wlCeusgy)
@@ -1021,7 +1369,8 @@ tools = '{{ tools }}',
 mcp_servers = '{{ mcp_servers }}',
 skills = '{{ skills }}',
 metadata = '{{ metadata }}',
-multiagent = '{{ multiagent }}'
+multiagent = '{{ multiagent }}',
+execution_identity = '{{ execution_identity }}'
 WHERE 
 agent_id = '{{ agent_id }}' --required
 WHERE "anthropic-workspace-id" = '{{ anthropic-workspace-id}}'
@@ -1031,6 +1380,7 @@ name,
 archived_at,
 created_at,
 description,
+execution_identity,
 mcp_servers,
 metadata,
 model,

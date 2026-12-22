@@ -57,7 +57,7 @@ Successful response (OK)
   {
     "name": "custom_tool_use_id",
     "type": "string",
-    "description": "The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field."
+    "description": "The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never."
   },
   {
     "name": "from_session_thread_id",
@@ -85,6 +85,11 @@ Successful response (OK)
     "description": "The `outc_` ID of the outcome being evaluated."
   },
   {
+    "name": "phase_started_id",
+    "type": "string",
+    "description": "Identifier of the `workflow_run.phase_started` event that opened the phase."
+  },
+  {
     "name": "session_thread_id",
     "type": "string",
     "description": "If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread."
@@ -97,7 +102,17 @@ Successful response (OK)
   {
     "name": "tool_use_id",
     "type": "string",
-    "description": "The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field."
+    "description": "The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never."
+  },
+  {
+    "name": "workflow_run_id",
+    "type": "string",
+    "description": "Identifier of the workflow run that created the thread, or `null` for any other thread."
+  },
+  {
+    "name": "workflow_run_phase_id",
+    "type": "string",
+    "description": "Identifier of the phase, as in `phases` on the run's `workflow_run.created` event."
   },
   {
     "name": "agent_name",
@@ -157,7 +172,7 @@ Successful response (OK)
           {
             "name": "id",
             "type": "string",
-            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-sonnet-5-5)"
+            "description": "The model that will power your agent.<br /><br />See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. (claude-opus-5-6)"
           },
           {
             "name": "speed",
@@ -256,6 +271,11 @@ Successful response (OK)
                 "description": ""
               },
               {
+                "name": "url_sources",
+                "type": "object",
+                "description": "Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source."
+              },
+              {
                 "name": "user_location",
                 "type": "object",
                 "description": "Approximate user location for search result localization."
@@ -296,6 +316,18 @@ Successful response (OK)
                 "name": "type",
                 "type": "string",
                 "description": " (object)"
+              }
+            ]
+          },
+          {
+            "name": "permission_policy",
+            "type": "object",
+            "description": "Permission policy for this tool. Can be absent when none was set, which means always_allow.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (always_allow)"
               }
             ]
           }
@@ -409,8 +441,91 @@ Successful response (OK)
                 "name": "skills",
                 "type": "array",
                 "description": ""
+              },
+              {
+                "name": "execution_identity",
+                "type": "object",
+                "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal."
               }
             ]
+          },
+          {
+            "name": "workflows",
+            "type": "object",
+            "description": "Whether the agent can start workflow runs.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "inline_agents",
+                "type": "object",
+                "description": "Whether a run's plan can define inline agents, which are not saved."
+              },
+              {
+                "name": "predefined_agents",
+                "type": "array",
+                "description": "Full `agent` definitions of the predefined agents, which are saved agents that a run's plan can use."
+              }
+            ]
+          },
+          {
+            "name": "subagents",
+            "type": "object",
+            "description": "Whether the agent can spawn session threads.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "inline_agents",
+                "type": "object",
+                "description": "Whether the agent can define inline agents, which are not saved, when it spawns session threads."
+              },
+              {
+                "name": "predefined_agents",
+                "type": "array",
+                "description": "Full `agent` definitions of the predefined agents, which are saved agents that this agent can spawn as session threads."
+              }
+            ]
+          },
+          {
+            "name": "advisor",
+            "type": "object",
+            "description": "Whether the session's primary thread can consult an advisor model.",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "description": " (enabled)"
+              },
+              {
+                "name": "model",
+                "type": "string",
+                "description": "The advisor model id."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "execution_identity",
+        "type": "object",
+        "description": "Execution principal snapshotted from the agent at session creation. Always present; `&#123;\"type\": \"service_account\"&#125;` when runs carry no customer-named principal.",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "description": " (aws_role)"
+          },
+          {
+            "name": "role_arn",
+            "type": "string",
+            "description": "The IAM role's ARN."
           }
         ]
       }
@@ -560,18 +675,28 @@ Successful response (OK)
         "name": "repository_url",
         "type": "string",
         "description": "URL of the repository that could not be cloned. Null when it could not be identified."
+      },
+      {
+        "name": "event_id",
+        "type": "string",
+        "description": "The `id` of the event whose `content` holds the block. Null when the event is not known."
+      },
+      {
+        "name": "content_index",
+        "type": "integer (int32)",
+        "description": "The block's zero-based position in that event's `content`. Null when the position is not known."
       }
     ]
   },
   {
     "name": "evaluated_permission",
     "type": "string",
-    "description": "The evaluated permission policy for this tool invocation. (allow, ask, deny)"
+    "description": "The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event. (allow, ask, deny)"
   },
   {
     "name": "evaluation",
     "type": "object",
-    "description": "Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).",
+    "description": "Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.",
     "children": [
       {
         "name": "type",
@@ -660,6 +785,28 @@ Successful response (OK)
     ]
   },
   {
+    "name": "phases",
+    "type": "array",
+    "description": "The phases that the run's plan declares, in the plan's order. Can be empty.",
+    "children": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Unique identifier for the phase."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name that the agent gave the phase, passed on as written."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "Description that the agent gave the phase, passed on as written, or `null` if it gave none."
+      }
+    ]
+  },
+  {
     "name": "processed_at",
     "type": "string (date-time)",
     "description": "Timestamp when the agent finished processing this message."
@@ -704,7 +851,7 @@ Successful response (OK)
       {
         "name": "category",
         "type": "string",
-        "description": "The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time. (cyber, bio, frontier_llm, reasoning_extraction, general_harms)"
+        "description": "The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time. (cyber, bio, frontier_llm, reasoning_extraction, general_harms, cryptanalysis)"
       },
       {
         "name": "explanation",
@@ -726,7 +873,7 @@ Successful response (OK)
       {
         "name": "event_ids",
         "type": "array",
-        "description": "The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder."
+        "description": "The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once."
       }
     ]
   },
@@ -822,7 +969,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-thread_id">
     <td><CopyableCode code="thread_id" /></td>
     <td><code>string</code></td>
-    <td> (example: sthr_011CZkZVWa6oIjw0rgXZpnBt)</td>
+    <td> (example: sthr_011CZkZVWa6oJjw1rgXZpnBt)</td>
 </tr>
 <tr id="parameter-anthropic-workspace-id">
     <td><CopyableCode code="anthropic-workspace-id" /></td>
@@ -854,9 +1001,12 @@ mcp_tool_use_id,
 model_request_start_id,
 outcome_evaluation_start_id,
 outcome_id,
+phase_started_id,
 session_thread_id,
 to_session_thread_id,
 tool_use_id,
+workflow_run_id,
+workflow_run_phase_id,
 agent_name,
 from_agent_name,
 mcp_server_name,
@@ -876,6 +1026,7 @@ iteration,
 max_iterations,
 metadata,
 model_usage,
+phases,
 processed_at,
 result,
 rubric,

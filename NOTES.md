@@ -284,3 +284,52 @@ tree unchanged.
 - Upstream: the stackql `SHOW METHODS` INSERT inference for exec-only `create`
   methods (section 4) and the EXEC-prepare panic (CLAUDE.md spike findings) remain
   worth reporting.
+- Confirm the 2026-12-22 taxonomy additions (section 10): `user_profiles.eligibility_lists`
+  and `user_profiles.google_data_controls`.
+- `anthropic_admin` report tests fail on stackql v1 (found 2026-12-22, present on the
+  docs branch before the re-pin, with v1.2.1028 and v1.2.1139): `usage_reports`,
+  `cost_reports` and the other report reads take `starting_at` as a query parameter and
+  also return `starting_at` per bucket. The v1 engine applies `WHERE starting_at = '...'`
+  as a row filter too (a provider column of the same name as an input wins), so only the
+  first bucket survives: the mock suite's `usage_paginated` gets 1 row instead of 2, and
+  a live report query would return only its first bucket. Needs a decision (engine issue,
+  or a provider-side rename of the column) before the admin integration suite can go
+  green again.
+
+## 10. Re-pin of 2026-12-22 (guard 5 drift, issue #7)
+
+The bundled spec moved again (sha256 `09db1141c738...`, 329 paths / 500 operations, 488
+SDK endpoints; the 2026-10-06 pin had 210 / 321 / 308). Re-pinned with `make
+refresh-spec`. 180 operations added, 1 removed (`POST /v1/complete`, already excluded as
+hard-deprecated, so its `hard_deprecated` group is gone and its dormant
+`skip_this_resource` CSV row generates nothing), none moved.
+
+`factory/beta-flags.yaml` was re-verified against the latest PyPI package (anthropic
+2.24.0): the managed-agents, agent-memory and dreaming defaults are unchanged;
+user_profiles went GA (top-level resource, no header).
+
+Disposition of the 180 additions:
+
+| Group | Ops | Disposition |
+|---|---|---|
+| GA `/v1/user_profiles` (list, create, get, update, delete, action URLs) and 2 new beta twins (delete, action URLs) | 8 | GA mapped; all 6 beta twins (4 previously mapped) are excluded (`beta_duplicates_of_ga_user_profiles`), the GA paths take over the beta rows' resource/methods/verbs, plus `delete` and `create_action_url` |
+| beta-only user_profiles: eligibility lists (3), Google data controls (2) | 5 | mapped as two new resources in the `user_profiles` service (pending confirmation, CLAUDE.md Taxonomies); flags `platform-efs-attestation-2026-11-05` and `user-profiles-2026-09-04,google-managed-data-controls-2026-09-01` |
+| `?beta=true&bedrock=true` twins of agents (6), sessions (14), memory stores (14) | 34 | excluded (`bedrock_variants`): the SDK's Bedrock client surface, duplicating ops already mapped |
+| `/v1/compliance/review` cases / items / notices | 5 | excluded (`admin_uncovered`): Admin API key with the compliance review scopes, no service in the taxonomy |
+| Admin API: GA analytics (7), effective spend limits (1), spend-limit increase requests (4), beta analytics (3) | 15 | excluded (`admin_enterprise_key`, family precedent) |
+| Admin API: everything else (rbac / plugin / marketplace GA twins; academy, apps, Claude Code managed settings, Claude Tag, connectors and connector requests/blocks, external storage, IP allowlist, Google project data controls, telemetry destinations, webhooks; new user and workspace ops) | 113 | excluded (`admin_uncovered`) |
+
+The beta user_profiles twins that were mapped before (list, create, get, update) moved to
+the exclusion list, so guard 1 balances as 500 spec ops - 115 provider ops == 385
+exclusions. Provider delta: 12 services, 27 -> 29 resources, 108 -> 115 methods; no
+method, resource or verb removed or renamed, no response column of an existing operation
+removed (27 added). Wire change for the existing user_profiles methods: they now call the
+GA paths without `?beta=true` and without an `anthropic-beta` default. The
+`anthropic_admin` tree is unchanged.
+
+Tests (stackql v1.2.1139, WSL): offline 57/57 and 30/30, the anthropic mock suite 40/40
+(two new statements: the GA user_profiles list, which the mock rejects on the old beta
+path, and the Google data controls read, which the mock rejects without both flags), the
+meta-route walk with 0 errors on both providers, the docs-example check, and docs for
+both sites. The anthropic_admin mock suite still fails `usage_paginated` (see the
+follow-up in section 9; unrelated to the re-pin).
